@@ -110,8 +110,8 @@ li.now .ic { border-color:var(--accent); border-top-color:transparent; animation
 @keyframes spin { to { transform:rotate(360deg); } }
 .what { color:var(--ink); } .why { color:var(--ink2); font-size:12.5px; line-height:18px; margin-top:2px; }
 .param { background:var(--accent-soft); color:var(--accent); border-radius:5px; padding:0 4px; font-size:12.5px; }
-.tag { font-size:11.5px; font-weight:600; border-radius:99px; padding:1px 8px; margin-left:6px; white-space:nowrap; }
-.tag.free { background:var(--ok-soft); color:var(--ok); } .tag.ai { background:var(--warn-soft); color:var(--warn); } .tag.fail { background:var(--fail-soft); color:var(--fail); }
+.tag { font-size:12px; font-weight:500; margin-left:8px; white-space:nowrap; color:var(--ink3); }
+.tag.ai { color:var(--warn); } .tag.fail { color:var(--fail); }
 .when { color:var(--ink3); font-size:12px; float:right; margin-left:8px; }
 .empty { color:var(--ink3); padding:14px; font-size:13px; display:block !important; }
 table.inp { width:calc(100% - 28px); margin:4px 14px 8px; border-collapse:collapse; font-size:13px; }
@@ -125,7 +125,7 @@ table.inp .del button svg { width:12px; height:12px; }
 table.inp .del button:hover { background:var(--hover); color:var(--ink); }
 .ok-t { color:var(--ok); font-weight:600; } .bad-t { color:var(--fail); font-weight:600; } .now-t { color:var(--accent); }
 .addrow { margin:0 14px 12px; }
-.review { margin:0 14px 8px; padding:12px; border-radius:12px; background:var(--warn-soft); color:var(--ink); font-size:13px; }
+.review { margin:0 14px 8px; padding:12px; border-radius:10px; border:1px solid var(--border2); background:var(--url); color:var(--ink); font-size:13px; }
 .review .acts { display:flex; gap:8px; margin-top:10px; }
 .setting { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-top:1px solid var(--border); font-size:13px; color:var(--ink2); }
 .switch { width:34px; height:20px; border-radius:99px; background:var(--border2); border:0; position:relative; padding:0; flex:none; transition:background .15s; }
@@ -159,16 +159,15 @@ table.inp .del button:hover { background:var(--hover); color:var(--ink); }
 .diff b { font-weight:500; color:var(--ink); background:var(--url); border:1px solid var(--border2); border-radius:6px; padding:0 6px; }
 li.ver .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
-.tag.ask, .tag.cur { background:var(--accent-soft); color:var(--accent); }
-.askbox { margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--accent-soft); font-size:12.5px; line-height:18px; }
+.tag.ask, .tag.cur { color:var(--accent); }
+.askbox { margin-top:6px; font-size:12.5px; line-height:18px; color:var(--ink2); }
 .askbox .acts, .done .acts { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
-.done { margin:6px 14px 14px; padding:12px 14px; border-radius:12px; }
-.done.ok { background:var(--ok-soft); } .done.bad { background:var(--fail-soft); }
-.done .dh { font-weight:600; font-size:13px; } .done.ok .dh { color:var(--ok); } .done.bad .dh { color:var(--fail); }
+.done { margin:4px 14px 14px; padding:12px 0 0; border-top:1px solid var(--border2); }
+.done .dh { font-weight:600; font-size:12px; color:var(--ink2); text-transform:none; } .done.bad .dh { color:var(--fail); }
 .done .dt { margin-top:2px; }
 .done ul { margin:8px 0 0; padding:0; list-style:none; font-size:12.5px; line-height:19px; }
 .done li.ok::before { content:"✓  "; color:var(--ok); font-weight:700; } .done li.bad::before { content:"!  "; color:var(--fail); font-weight:700; }
-.done .ds { margin-top:8px; font-size:12.5px; color:var(--ink2); }
+.done .ds { margin-top:6px; font-size:12.5px; color:var(--ink2); }
 .lnk { border:0; background:none; padding:0; color:var(--accent); font-weight:500; font-size:inherit; }
 .subh { color:var(--ink2); font-size:12.5px; font-weight:500; padding:14px 14px 0; }
 .vers .b { margin-top:6px; }
@@ -179,20 +178,20 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .recbar { margin:0 14px 10px; padding:10px 12px; border-radius:10px; background:var(--fail-soft); color:var(--ink); font-size:13px; display:flex; gap:8px; align-items:center; }
 .recbar::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--fail); flex:none; animation:blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity:.3; } }
-#ghost { position:absolute; left:0; top:0; z-index:4; pointer-events:none; opacity:0; transition:transform .45s cubic-bezier(.3,.7,.2,1), opacity .2s; display:flex; align-items:flex-start; gap:2px; }
-#ghost.on { opacity:1; }
+#ghost { position:absolute; left:0; top:0; z-index:4; pointer-events:none; opacity:0; display:flex; align-items:flex-start; gap:2px; }
+#ghost.on { opacity:1; transition:transform .45s cubic-bezier(.3,.7,.2,1), opacity .2s; }
 #ghost svg { width:18px; height:18px; filter:drop-shadow(0 1px 2px #0006); flex:none; }
 #gcap { margin-top:14px; background:var(--accent); color:#fff; font-size:12px; font-weight:500; padding:3px 10px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 10px #007aff55; }
 /* built-in pages: memory and improve */
 .p-wrap { padding:22px 26px 30px; color:var(--ink); background:var(--surface); flex:1; font:14px/20px var(--font); }
 .p-h { font-size:20px; font-weight:600; margin:0; letter-spacing:-.01em; } .p-sub { color:var(--ink2); margin:2px 0 14px; font-size:13px; }
 .hsub { color:var(--ink2); font-size:13px; padding:0 14px 12px; line-height:19px; }
-.hlist { padding:2px 10px 10px; }
-.hcard { border:1px solid var(--border2); border-radius:12px; padding:12px; margin:0 4px 8px; cursor:pointer; transition:background .15s, border-color .15s; background:var(--surface); }
-.hcard:hover, .hcard:focus-visible { background:var(--hover); outline:none; border-color:var(--ink3); }
+.hlist { padding:0; border-top:1px solid var(--border); }
+.hcard { padding:11px 14px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; }
+.hcard:hover, .hcard:focus-visible { background:var(--hover); outline:none; }
 .hrow { display:flex; align-items:center; gap:8px; } .hn { flex:1; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.hd { color:var(--ink2); font-size:12.5px; line-height:18px; margin:4px 0 6px; }
-.hm { color:var(--ink3); font-size:12px; display:flex; align-items:center; gap:4px; flex-wrap:wrap; } .hm svg { width:12px; height:12px; } .hm .fail { color:var(--fail); }
+.hd { color:var(--ink2); font-size:12.5px; line-height:18px; margin:2px 0 4px 22px; }
+.hm { color:var(--ink3); font-size:12px; margin-left:22px; display:flex; align-items:center; gap:4px; flex-wrap:wrap; } .hm svg { width:12px; height:12px; } .hm .fail { color:var(--fail); }
 .mlist { list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--border2); border-radius:12px; }
 .mlist li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--border); }
 .mlist li:last-child { border-bottom:0; } .mt { font-size:13.5px; } .mt b { font-weight:600; } .ms { color:var(--ink2); font-size:12px; font-weight:400; margin-top:1px; }
@@ -201,9 +200,9 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .pcard .acts { display:flex; gap:8px; margin-top:10px; align-items:center; }
 .psec { font-size:12.5px; color:var(--ink2); font-weight:600; margin:22px 0 2px; }
 .plog { list-style:none; padding:0; margin:0; font-size:13px; } .plog li { padding:8px 0; border-bottom:1px solid var(--border); display:flex; gap:12px; justify-content:space-between; } .plog .when { float:none; flex:none; }
-.test { background:var(--ok-soft); color:var(--ok); border-radius:8px; padding:7px 10px; font-size:12.5px; margin-top:8px; }
+.test { color:var(--ink); font-size:12.5px; margin-top:6px; }
 .nav .badge { margin-left:auto; background:var(--accent); color:#fff; font-size:11px; border-radius:99px; padding:0 7px; line-height:18px; }
-li.mem .ic { background:#7e3fc0; border-color:#7e3fc0; color:#fff; } .tag.mem { background:#efe4fb; color:#7e3fc0; }
+li.mem .ic { background:#7e3fc0; border-color:#7e3fc0; color:#fff; } .tag.mem { color:#7e3fc0; }
 /* the website in the tab */
 #site { position:relative; flex:1; display:flex; flex-direction:column; background:#fff; color:#1d1d1f; font:13.5px/20px var(--font); overflow:auto;
   --sa:#6941c6; --sa-soft:#f1ecfd; --sa-ink:#5532b0; --sbg:#f8f7fb; --line:#ececf0; --mut:#6e6e78; }
@@ -345,6 +344,9 @@ const I = {
   up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 13V3M4 7l4-4 4 4"/></svg>',
   fold:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 3.5a1 1 0 0 1 1-1h2.2l1 1h3.8a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z"/></svg>' };
 const ICO = {
+  bag:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h10l-.8 9H3.8zM5.5 5V4a2.5 2.5 0 0 1 5 0v1"/></svg>',
+  book:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5a1.5 1.5 0 0 1 1.5 1.5v9.5H4.5A1.5 1.5 0 0 1 3 12zM3 12a1.5 1.5 0 0 1 1.5-1.5H12"/></svg>',
+  bookmark:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11L8 10.5l-4 3z"/></svg>',
   users:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c.6-2.5 2.3-3.5 4.5-3.5s3.9 1 4.5 3.5M10.5 3.2a2.4 2.4 0 0 1 0 4.6M12.5 10.3c1 .5 1.7 1.6 2 3.2"/></svg>',
   inbox:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 9.5 3.8 3.5h8.4L14 9.5V13H2zM2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg>',
   cal:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>',
@@ -383,6 +385,12 @@ const leadSeed = () => LEADS.map((x, i) => ({ id:i + 1, name:x[0], co:x[1], titl
 const CANDS = [["Dana Cole","Senior Backend Engineer","Screen","Nov 12","Referral","Austin, TX"],["Marco Silva","Product Designer","Onsite","Nov 4","LinkedIn","Lisbon"],
   ["Aisha Khan","Senior Backend Engineer","Screen","Nov 15","Careers page","Toronto"],["Luis Ortiz","Data Engineer","Applied","Nov 21","LinkedIn","Remote"],
   ["Lena Fischer","Engineering Manager","Offer","Oct 28","Referral","Berlin"],["Tom Becker","Frontend Engineer","Screen","Nov 18","Careers page","Remote"]];
+const BASICS = [["Bananas","1 bunch","$1.89"],["Whole milk","1 gal","$4.29"],["Eggs","1 dozen","$3.99"],["Sourdough loaf","1","$6.50"],["Spinach","10 oz","$3.49"],
+  ["Chicken thighs","2 lb","$9.98"],["Greek yogurt","32 oz","$5.79"],["Coffee beans","12 oz","$14.99"],["Olive oil","500 ml","$11.48"]];
+const SLOTS = ["Choose a time","Sat 9–11 AM","Sat 11 AM–1 PM","Sun 9–11 AM","Sun 4–6 PM"];
+const PLACES = [{ id:1, name:"Lupa Trattoria", food:"Italian", area:"Park Slope" }, { id:2, name:"Sora Ramen", food:"Japanese", area:"Carroll Gardens" }, { id:3, name:"Little Fig", food:"Mediterranean", area:"Fort Greene" }];
+const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
+const LOANS = [["Tide Tables","M. Okafor"],["A Field Guide to Ferns","J. Lindqvist"],["Learning Sourdough","R. Patel"]];
 const SITES = {
   pipeline: { name:"Pipeline", ws:"Acme Sales", domain:"pipeline.app", fav:"#6941c6", per:5,
     start:() => ({ db:leadSeed(), view:"list", page:0, lead:null, draft:null, toast:false, last:null }),
@@ -497,6 +505,102 @@ const SITES = {
     },
     set(S, key, v) { S.f[key] = v; S.err = false; } },
 
+  freshcart: { name:"Freshcart", ws:"Riley’s account", domain:"freshcart.com", fav:"#16a34a",
+    start:() => ({ view:"cart", cart:[], win:SLOTS[0], toast:null, last:null }),
+    title(S) { return S.view === "orders" ? "Orders · Freshcart" : "Cart · Freshcart"; },
+    path(S) { return "/" + S.view; },
+    render(S) {
+      let m;
+      if (S.view === "orders") m = head("Orders", "2 past orders") + (S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : "") +
+        tbl([["Delivered"],["Order"],["Total","r"],["","r"]], [["Nov 22", "Weekly basics · 9 items", "$62.40", el("button", "Reorder", "reorder", "c-btn alt")],
+          ["Nov 15", "Movie night · 6 items", "$38.10", `<span class="a-sub">Delivered</span>`]]);
+      else if (!S.cart.length) m = head("Cart", "") + (S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : "") + `<div class="c-hint">Your cart is empty.</div>`;
+      else m = head("Cart", `${S.cart.length} items · $62.40`) + tbl([["Item"],["Size","m"],["Price","r"]], S.cart.map(x => [x[0], x[1], x[2]])) +
+        `<div class="c-card" style="margin-top:12px">${S.err ? `<div class="c-err">Pick a delivery time.</div>` : ""}
+        <div class="c-field"><label for="f-win">Delivery window</label><select id="f-win" data-kind="select" data-key="win" data-label="Delivery window">${SLOTS.map(t => `<option${t === S.win ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+        ${el("button", "Place order", "place", "c-btn", RISK)}</div>`;
+      return shell(this, [["Cart","cart",S.cart.length || null,"bag"],["Orders","orders",null,"receipt"]], S.view, m);
+    },
+    act(S, a) {
+      S.toast = null; S.err = false;
+      if (a.startsWith("nav:")) S.view = a.slice(4);
+      else if (a === "reorder") { S.cart = clone(BASICS); S.view = "cart"; }
+      else if (a === "place") {
+        if (S.win === SLOTS[0]) { S.err = true; return; }
+        S.last = `Order placed · ${S.cart.length} items · $62.40 · ${S.win}`; S.toast = `Order placed. Arrives ${S.win}.`; S.cart = []; S.win = SLOTS[0];
+      }
+    },
+    set(S, key, v) { S[key] = v; S.err = false; } },
+
+  tablefor: { name:"Tablefor", ws:"Brooklyn", domain:"tablefor.com", fav:"#dc2626",
+    start:() => ({ view:"list", id:null, f:{ size:"", day:"", time:"7:00 PM" }, booked:[], toast:null, last:null }),
+    title(S) { const r = S.view === "place" && PLACES.find(x => x.id === S.id); return r ? `${r.name} · Tablefor` : S.view === "mine" ? "Reservations · Tablefor" : "Restaurants · Tablefor"; },
+    path(S) { return S.view === "place" ? "/r/" + S.id : S.view === "mine" ? "/reservations" : "/"; },
+    render(S) {
+      let m;
+      if (S.view === "list") m = head("Restaurants near you", "Brooklyn · this week") + tbl([["Name"],["Food"],["Area","m"]],
+        PLACES.map(r => [el("link", r.name, "open:" + r.id, "c-link", `data-href="/r/${r.id}"`), r.food, r.area]));
+      else if (S.view === "mine") m = head("Reservations", "") + (S.booked.length ? tbl([["Where"],["When"],["Party","r"]], S.booked.map(b => [b[0], b[1], b[2]])) : `<div class="c-hint">No upcoming reservations.</div>`);
+      else {
+        const r = PLACES.find(x => x.id === S.id), chips = (xs, key, pre) => `<div class="c-stages">${xs.map(d => el("button", d, pre + d, "c-btn alt" + (S.f[key] === d ? " sel" : ""), `aria-pressed="${S.f[key] === d}"`)).join("")}</div>`;
+        m = `<div class="a-crumb">${el("link", "← Restaurants", "nav:list", "c-link u")}</div>` + head(r.name, `${r.food} · ${r.area}`) +
+          `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}${S.err ? `<div class="c-err">Pick a party size and a night.</div>` : ""}
+          <div class="c-field"><span class="l">Party size</span>${chips(["1","2","3","4","5","6"], "size", "size:")}</div>
+          <div class="c-field"><span class="l">Night</span>${chips(NIGHTS, "day", "day:")}</div>
+          <div class="c-field"><label for="f-seat">Time</label><select id="f-seat" data-kind="select" data-key="time" data-label="Time">${SEATS.map(t => `<option${t === S.f.time ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+          ${el("button", "Reserve", "reserve", "c-btn", RISK)}</div>`;
+      }
+      return shell(this, [["Restaurants","list",null,"bag"],["Reservations","mine",S.booked.length || null,"cal"]], S.view === "place" ? "list" : S.view, m);
+    },
+    act(S, a) {
+      S.toast = null; S.err = false;
+      if (a.startsWith("nav:")) S.view = a.slice(4);
+      else if (a.startsWith("open:")) { S.id = +a.slice(5); S.view = "place"; }
+      else if (a.startsWith("size:")) S.f.size = a.slice(5);
+      else if (a.startsWith("day:")) S.f.day = a.slice(4);
+      else if (a === "reserve") {
+        const f = S.f, r = PLACES.find(x => x.id === S.id); if (!f.size || !f.day) { S.err = true; return; }
+        S.booked.push([r.name, `${f.day} ${f.time}`, f.size]); S.last = `${r.name} · ${f.day} ${f.time} · ${f.size} people`;
+        S.toast = `Table for ${f.size} on ${f.day} at ${f.time}. You’re booked.`; S.f = { size:"", day:"", time:"7:00 PM" };
+      }
+    },
+    set(S, key, v) { S.f[key] = v; S.err = false; } },
+
+  library: { name:"Oakdale Library", ws:"My account", domain:"oakdalelibrary.org", fav:"#0e7490",
+    start:() => ({ view:"holds", due:"Dec 1", toast:null, last:null }),
+    title(S) { return (S.view === "loans" ? "Checked out" : "Holds") + " · Oakdale Library"; },
+    path(S) { return "/account/" + S.view; },
+    render(S) {
+      const m = S.view === "holds" ? head("Holds", "1 item") + tbl([["Title"],["Status"]], [["Small Kitchen Weeknights", "Ready for pickup at Central"]])
+        : head("Checked out", `${LOANS.length} items`, el("button", "Renew all", "renew", "c-btn")) + (S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : "") +
+          tbl([["Title"],["Author","m"],["Due","r"]], LOANS.map(b => [b[0], b[1], S.due]));
+      return shell(this, [["Checked out","loans",LOANS.length,"book"],["Holds","holds",1,"bookmark"]], S.view, m);
+    },
+    act(S, a) {
+      S.toast = null;
+      if (a.startsWith("nav:")) S.view = a.slice(4);
+      else if (a === "renew") { S.due = "Dec 19"; S.last = `Renewed ${LOANS.length} items · due Dec 19`; S.toast = `Renewed ${LOANS.length} items. New due date Dec 19.`; }
+    },
+    set() {} },
+
+  parcel: { name:"Parcel", ws:"Parcel", domain:"parcel.shop", fav:"#4f46e5",
+    start:() => ({ view:"deals", toast:null, last:null }),
+    title(S) { return { deals:"Deals · Parcel", audio:"Audio · Parcel", aria:"Aria wireless headphones · Parcel" }[S.view]; },
+    path(S) { return S.view === "aria" ? "/p/aria" : "/" + S.view; },
+    render(S) {
+      let m;
+      if (S.view === "deals") m = head("Deals this week", "") + tbl([["Item"],["Price","r"]], [["Robot vacuum S2","$249"],["Cast iron skillet, 12 in","$34"],["Desk lamp","$29"]]);
+      else if (S.view === "audio") m = head("Audio", "3 products") + tbl([["Product"],["Price","r"]],
+        [[el("link", "Aria wireless headphones", "nav:aria", "c-link", 'data-href="/p/aria"'), "$179"], ["Pod mini speaker", "$59"], ["Studio earbuds", "$99"]]);
+      else m = `<div class="a-crumb">${el("link", "← Audio", "nav:audio", "c-link u")}</div>` + head("Aria wireless headphones", "Noise cancelling · 30-hour battery") +
+        `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}<div data-kind="value" data-label="Aria headphones" data-value="$179" style="font-size:24px;font-weight:600">$179
+        <s style="font-size:14px;font-weight:400;color:var(--mut)">$229</s></div><div style="margin-top:12px">${el("button", "Add to cart", "cart", "c-btn")}</div></div>`;
+      return shell(this, [["Deals","deals",null,"bag"],["Audio","audio",null,"bag"]], S.view === "aria" ? "audio" : S.view, m);
+    },
+    act(S, a) { S.toast = null; if (a.startsWith("nav:")) S.view = a.slice(4); else if (a === "cart") S.toast = "Added to cart"; },
+    read(S, node) { S.last = `${node.dataset.label}: ${node.dataset.value}`; },
+    set() {} },
+
   northwind: { name:"Northwind", domain:"northwind.io", fav:"#ea580c",
     start:() => ({ view:"home", last:null, toast:null }),
     title(S) { return { home:"Northwind · The self-driving data warehouse", plans:"Plans · Northwind", customers:"Customers · Northwind" }[S.view]; },
@@ -555,13 +659,33 @@ const flows = [
     done:g => { const p = g.split(": ")[1]; return `Northwind Pro is ${p}, the same as last week.`; },
     steps:[ { type:"click", kind:"link", label:"Pricing" }, { type:"read", field:"Pro" } ],
     runs:[{ when:"Mon, 9:00 AM", text:"Pro is $49/mo", how:"replay" }] } ];
+flows.splice(5, 0,
+  { name:"Reorder weekly groceries", site:"freshcart", project:"Personal", ver:1, schedule:"fri", review:true, ask:true, expect:"Order placed · 9 items · $62.40 · Sat 9–11 AM",
+    desc:"Reorders your usual groceries on Freshcart for Saturday morning.", done:() => "Ordered your usual 9 items for $62.40. They arrive Saturday 9–11 AM.",
+    steps:[ { type:"click", kind:"link", label:"Orders" }, { type:"click", kind:"button", label:"Buy again" },
+      { type:"select", field:"Delivery", value:"Sat 9–11 AM" }, { type:"click", kind:"button", label:"Place order" } ],
+    runs:[{ when:"Nov 22, 8:00 AM", text:"Ordered 9 items", how:"replay" }] },
+  { name:"Book Friday dinner at Lupa", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Lupa Trattoria · Fri 7:30 PM · 2 people",
+    desc:"Books a table for two at Lupa on Friday at 7:30.", done:() => "Booked a table for 2 at Lupa Trattoria, Friday at 7:30 PM.",
+    steps:[ { type:"click", kind:"link", label:"Lupa", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
+      { type:"select", field:"Time", value:"7:30 PM" }, { type:"click", kind:"button", label:"Book table" } ],
+    runs:[{ when:"Nov 14, 6:40 PM", text:"Booked for 2", how:"replay" }] },
+  { name:"Renew library books", site:"library", project:"Personal", ver:1, schedule:"mon", review:false, ask:true, expect:"Renewed 3 items · due Dec 19",
+    desc:"Renews everything you have out from Oakdale Library so nothing goes overdue.", done:() => "Renewed 3 books. They’re now due Dec 19.",
+    steps:[ { type:"click", kind:"link", label:"My loans" }, { type:"click", kind:"button", label:"Renew" } ],
+    runs:[{ when:"Nov 24, 9:00 AM", text:"Renewed 3 items", how:"replay" }] },
+  { name:"Watch headphone price", site:"parcel", project:"Personal", ver:1, schedule:"weekday", review:false, ask:true, expect:"Aria headphones: $179",
+    desc:"Checks the Aria headphones on Parcel every morning so you hear when the price drops.", done:g => `Aria headphones are ${g.split(": ")[1]}, down from $229.`,
+    steps:[ { type:"click", kind:"link", label:"Headphones" }, { type:"click", kind:"link", label:"Aria headphones", href:"/p/aria" }, { type:"read", field:"Aria headphones" } ],
+    runs:[{ when:"Nov 27, 9:00 AM", text:"Aria is $229", how:"replay" }] });
 flows.forEach(f => f.versions = [{ v:f.ver, when:f.runs[f.runs.length - 1].when, note:"Recorded", steps:clone(f.steps) }]);
 // what the healer works out about renamed or moved controls.
 // shortcut: scripted so the page needs no API key; the real feature makes one model call per broken step
-const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"], "Description":["What was it for?"], "Pricing":["Plans"] };
+const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"], "Description":["What was it for?"], "Pricing":["Plans"],
+  "Buy again":["Reorder"], "Book table":["Reserve"], "My loans":["Checked out"], "Headphones":["Audio"] };
 const SCHED = { off:"Off", hour:"Every hour", weekday:"Weekdays at 9 AM", mon:"Mondays at 9 AM", fri:"Fridays at 5 PM" };
-const PROJECTS = [["Sales","#dbe7ff","#3b6fd8"],["Recruiting","#dcf2e6","#2f8a57"],["Ops","#fde9d9","#c2410c"],["Research","#efe4fb","#7e3fc0"]];
-const PROJECT_OF = { pipeline:"Sales", hirebase:"Recruiting", ledgerly:"Ops", northwind:"Research" };
+const PROJECTS = [["Sales","#dbe7ff","#3b6fd8"],["Recruiting","#dcf2e6","#2f8a57"],["Ops","#fde9d9","#c2410c"],["Research","#efe4fb","#7e3fc0"],["Personal","#fdf0d5","#b45309"]];
+const PROJECT_OF = { pipeline:"Sales", hirebase:"Recruiting", ledgerly:"Ops", northwind:"Research", freshcart:"Personal", tablefor:"Personal", library:"Personal", parcel:"Personal" };
 
 // ---------------------------------------------------------------- memory: what autopilot learned from every run, shared by all workflows
 const mem = { renames:{}, records:{}, slow:{} };
@@ -580,6 +704,8 @@ function learn(f, r) {
     if (o.rename && !/\{\{/.test(o.rename.old)) mem.renames[f.site + "|" + o.rename.old] ||= { site:f.site, old:o.rename.old, seq:o.rename.seq, steps:o.rename.steps, from:f.name, when:ago(), usedBy:[], ai:o.how === "ai" };
     if (o.link) remember(f.site, o.link.label, { href:o.link.href, act:o.link.act }, f.name);
   }
+  if (!r.ok && !r.halted) for (const k of r.memKeys || []) if (mem.renames[k]) { // a remembered fix led to a wrong result: never reuse it
+    harness.log.unshift({ when:now(), text:`Forgot that “${mem.renames[k].old}” is ${mem.renames[k].seq.join(" › ")}: the run that used it got the wrong result.` }); delete mem.renames[k]; }
   if (out.some(o => o.waited)) mem.slow[f.site] = (mem.slow[f.site] || 0) + 1;
   if (r.ok && r.got) {
     const m = r.got.match(/^(.+?): (.+)$/), p = r.got.split(" · ");
@@ -655,26 +781,27 @@ SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#7e3fc0", internal
   render() {
     const sites = Object.keys(SITES).filter(k => !SITES[k].internal), n = Object.keys(mem.renames).length + Object.keys(mem.records).length;
     const item = (id, t, sub) => `<li><div><div class="mt">${t}</div><div class="ms">${sub}</div></div><button class="b sm" data-act="forget:${esc(id)}">Forget</button></li>`;
-    return `<div class="p-wrap"><h3 class="p-h">Memory</h3><div class="p-sub">What autopilot has picked up from ${plural(traces.length, "run")}. Every workflow on the same site uses it, so a fix learned once is never paid for twice.</div>` +
+    return `<div class="p-wrap"><h3 class="p-h">Memory</h3><div class="p-sub">Learned from ${plural(traces.length, "run")}. Every workflow on the same site uses it.</div>` +
       sites.map(site => {
         const rn = Object.entries(mem.renames).filter(([, x]) => x.site === site), rc = Object.entries(mem.records).filter(([, x]) => x.site === site);
         if (!rn.length && !rc.length && !mem.slow[site]) return "";
         return `<div class="psec">${SITES[site].name} <span class="ms">${SITES[site].domain}${mem.slow[site] ? " · slow to load, so it waits" : ""}</span></div><ul class="mlist">` +
           rn.map(([k, x]) => item("r:" + k, `“${esc(x.old)}” is now <b>${esc(x.seq.join(" › "))}</b>`, `${x.ai ? "Worked out by AI" : "Matched by name"} in ${esc(x.from)}${x.usedBy.length ? ` · reused by ${esc(x.usedBy.join(", "))}` : ""}`)).join("") +
           rc.map(([k, x]) => item("c:" + k, `${esc(x.name)}${x.fact ? ` · ${esc(x.fact)}` : ""}`, `${x.href ? `At ${esc(x.href)} · ` : ""}seen in ${esc(x.flows.join(", "))}${x.usedBy.length ? ` · opened directly by ${esc(x.usedBy.join(", "))}` : ""}`)).join("") + `</ul>`;
-      }).join("") + (n ? "" : `<div class="p-sub">Nothing yet. Run a workflow.</div>`) + `</div>`;
+      }).join("") + (n ? "" : `<div class="p-sub">Nothing yet. Run a workflow.</div>`) +
+      (harness.log.some(l => l.text.startsWith("Forgot")) ? `<div class="psec">Forgotten</div><ul class="mlist">${harness.log.filter(l => l.text.startsWith("Forgot")).map(l => `<li><div><div class="mt">${esc(l.text)}</div><div class="ms">${esc(l.when)}</div></div></li>`).join("")}</ul>` : "") + `</div>`;
   },
   act(S, a) { if (a.startsWith("forget:")) { forget(a.slice(7)); save(); renderNav(); } }, set() {} };
 SITES.improve = { name:"Improve", domain:"polar://improve", fav:"#16803c", internal:true, start:() => ({ reviewed:null }), title:() => "Improve", path:() => "",
   render(S) {
     const ai = traces.reduce((a, t) => a + t.ai, 0), stuck = traces.filter(t => !t.ok).length, m = traces.reduce((a, t) => a + t.mem, 0);
-    return `<div class="p-wrap"><h3 class="p-h">Improve</h3><div class="p-sub">Autopilot reviews its own runs, finds what keeps going wrong or costing AI, and suggests changes to how it works. It tests each one on past runs first.</div>
+    return `<div class="p-wrap"><h3 class="p-h">Improve</h3><div class="p-sub">Changes autopilot suggests after reviewing its runs. Each is checked against your saved workflows and past runs first.</div>
       <div class="pcard" style="margin-top:0"><p style="margin:0">Rules version ${harness.v} · reviewed ${plural(traces.length, "run")}: ${plural(ai, "AI call")}, ${plural(m, "step")} from memory, ${stuck} stuck.</p>
       <div class="acts"><button class="b sm pri" data-act="review">Review runs now</button>${S.reviewed ? `<span class="p-sub" style="margin:4px 0 0">Reviewed ${S.reviewed}</span>` : ""}</div></div>
-      <div class="psec">Suggestions</div>` + (ideas.length ? ideas.map((x, k) => `<div class="pcard"><h4>${esc(x.title)}</h4><p>What it noticed:</p><ul>${x.saw.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="psec">Suggestions</div>` + (ideas.length ? ideas.map((x, k) => `<div class="pcard"><h4>${esc(x.title)}</h4><ul>${x.saw.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
         <div class="test">${esc(x.test)}</div><div class="acts"><button class="b sm pri" data-act="apply:${k}">Apply</button><button class="b sm" data-act="skip:${k}">Not now</button></div></div>`).join("")
         : `<div class="p-sub">${traces.length ? "Nothing to change right now. It checks again after every run." : "No runs to learn from yet. Run a workflow and it reviews it here."}</div>`) +
-      `<div class="psec">Changes it made to itself</div>` + (harness.rules.length ? harness.rules.map(r => `<div class="pcard"><h4>${esc(r.title)}</h4><p>Version ${r.v}, applied ${r.when}. ${r.used ? `Used in ${plural(r.used, "run")}: ${r.good} worked${r.bad ? `, ${r.bad} got stuck` : ""}.` : "Not used yet."}</p>
+      `<div class="psec">Applied</div>` + (harness.rules.length ? harness.rules.map(r => `<div class="pcard"><h4>${esc(r.title)}</h4><p>Version ${r.v}, applied ${r.when}. ${r.used ? `Used in ${plural(r.used, "run")}: ${r.good} worked${r.bad ? `, ${r.bad} got stuck` : ""}.` : "Not used yet."}</p>
         <div class="acts"><button class="b sm" data-act="toggle:${r.id}">${r.on ? "Turn off" : "Turn back on"}</button>${r.on ? "" : `<span class="p-sub" style="margin:4px 0 0">Off</span>`}</div></div>`).join("") : `<div class="p-sub">None yet.</div>`) +
       (harness.log.length ? `<div class="psec">History</div><ul class="plog">${harness.log.map(l => `<li><span>${esc(l.text)}</span><span class="when">${esc(l.when)}</span></li>`).join("")}</ul>` : "") + `</div>`;
   },
@@ -743,28 +870,27 @@ function label(s, t = "do") { // plain words for a step: to do, doing, done
   if (s.type === "read") return `${W("Read|Reading|Read")} the ${v(s.field)} price`;
   return s.kind === "link" ? `${W("Open|Opening|Opened")} ${q(s.label)}` : `${W("Click|Clicking|Clicked")} ${q(s.label)}`;
 }
-const TAG = { free:"Fixed, no AI", ai:"Fixed with AI", mem:"From memory", fail:"Stuck", ask:"Needs your OK" };
+const TAG = { free:"renamed", ai:"AI fix", mem:"memory", fail:"stuck", ask:"waiting for you" };
 const ICON = { replay:"✓", free:"✓", ai:"✓", mem:"✓", ver:"✓", fail:"!", ask:"?", now:"" };
 function stepLi(o, i) {
   const what = o.did || label(o.s, o.how === "now" ? "now" : ["replay", "free", "ai", "mem"].includes(o.how) ? "done" : "do");
   return `<li class="${o.how || ""}"><span class="ic">${o.how ? ICON[o.how] : i + 1}</span><div>
     <div class="what">${what}${TAG[o.how] ? `<span class="tag ${o.how}">${TAG[o.how]}</span>` : ""}</div>
     ${o.was ? `<div class="diff"><s>${v(o.was)}</s><span>→</span><b>${v(o.is)}</b></div>` : ""}${o.why ? `<div class="why">${esc(o.why)}</div>` : ""}
-    ${o.how === "ask" ? `<div class="askbox">${esc(o.ask)}<div class="acts"><button class="b sm pri" id="approve">${esc(o.askLabel)}</button><button class="b sm" id="deny">Don’t</button></div></div>` : ""}</div></li>`;
+    ${o.how === "ask" ? `<div class="askbox">${esc(o.ask)}<div class="acts"><button class="b sm pri" id="approve">${esc(o.askLabel)}</button><button class="b sm" id="deny">Skip</button></div></div>` : ""}</div></li>`;
 }
 function resultCard() {
   if (!result) return "";
-  return `<div class="done ${result.ok ? "ok" : "bad"}" role="status"><div class="dh">${result.ok ? "✓ Done" : "Stopped"}</div><div class="dt">${esc(result.head)}</div>` +
-    (result.rows ? `<ul>${result.rows.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join("")}</ul>` : "") +
-    (result.saved ? `<div class="ds">The site had changed, so autopilot saved the fixed steps as version ${result.saved}. <button class="lnk" data-view="runs">See versions</button></div>` : "") +
-    (result.memo ? `<div class="ds">Reused ${result.memo} thing${result.memo > 1 ? "s" : ""} it learned in other runs. <button class="lnk" data-open="memory">See memory</button></div>` : "") +
-    (result.ok && !result.saved && !result.pending && !result.rows && !result.memo ? `<div class="ds">Every step ran exactly as recorded.</div>` : "") +
-    (ideas.length ? `<div class="ds">It has ${ideas.length} idea${ideas.length > 1 ? "s" : ""} for working better. <button class="lnk" data-open="improve">Review</button></div>` : "") + `</div>`;
+  const more = [result.saved && `Saved the fixed steps as version ${result.saved}. <button class="lnk" data-view="runs">History</button>`,
+    result.memo && `Used memory for ${result.memo} step${result.memo > 1 ? "s" : ""}. <button class="lnk" data-open="memory">Memory</button>`,
+    ideas.length && `${ideas.length} suggestion${ideas.length > 1 ? "s" : ""} in Improve. <button class="lnk" data-open="improve">Open</button>`].filter(Boolean);
+  return `<div class="done ${result.ok ? "ok" : "bad"}" role="status"><div class="dh">${result.ok ? "Finished" : "Stopped"}</div><div class="dt">${esc(result.head)}</div>` +
+    (result.rows ? `<ul>${result.rows.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join("")}</ul>` : "") + more.map(x => `<div class="ds">${x}</div>`).join("") + `</div>`;
 }
 let home = true;
 function renderHome() {
   $("side").innerHTML = `<div class="sp-head"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11.5 6.5 8 9 10.5 13 5"/><path d="M10 5h3v3"/></svg></span><span class="h">Autopilot</span></div>
-    <div class="hsub">Repeats tasks you’ve done once, and fixes itself when a site changes.</div>
+    <div class="hsub">Reruns tasks you’ve recorded. When a site changes, it fixes the step.</div>
     <div class="ctrl"><button class="b pri" id="record2">${I.rec}Record a task</button></div>
     <div class="body hlist">` + flows.map((f, i) => { const r = f.runs[0];
       return `<div class="hcard" data-open-flow="${i}" role="button" tabindex="0" aria-label="${esc(f.name)}"><div class="hrow"><span class="fav" style="background:${SITES[f.site].fav}">${SITES[f.site].name[0]}</span><span class="hn">${esc(f.name)}</span>
@@ -775,12 +901,10 @@ function renderHome() {
 function renderSide() {
   if (home && !recording && !busy) return renderHome();
   const f = flows[cur], rows = f.inputs ? f.inputs.rows.length : 0, asking = out && out.some(o => o.how === "ask");
-  const state = recording ? ["rec", "Recording"] : asking ? ["rev", "Needs your OK"] : busy ? ["run", "Running"] : pending ? ["rev", "Review fix"] : f.schedule !== "off" ? ["sch", SCHED[f.schedule]] : ["", "Ready"];
+  const state = recording ? ["rec", "Recording"] : asking ? ["rev", "Waiting for you"] : busy ? ["run", "Running"] : pending ? ["rev", "Review fix"] : f.schedule !== "off" ? ["sch", SCHED[f.schedule]] : ["", "Ready"];
   let body;
   if (recording) body = recording.steps.length ? `<ol class="list">` + recording.steps.map((s, i) => `<li><span class="ic">${i + 1}</span><div class="what">${label(s, "done")}</div></li>`).join("") + `</ol>`
-    : `<div class="loop"><div><i>1</i><span><b>Do the task once</b>Click through it on this page, like you normally would.</span></div>
-      <div><i>2</i><span><b>Save it</b>Each step you take shows up here.</span></div>
-      <div><i>3</i><span><b>Autopilot repeats it</b>Run it again, on a schedule, or over a list. If the site changes, it fixes the step.</span></div></div>`;
+    : `<div class="empty">Do the task on the page. Each step shows up here.</div>`;
   else if (view === "runs") body = `<div class="subh">Runs</div><ol class="list">` + f.runs.map(r => `<li class="${r.how}"><span class="ic">${ICON[r.how]}</span><div class="what">${esc(r.text)}<span class="when">${esc(r.when)}</span></div></li>`).join("") + `</ol>
     <div class="subh">Versions</div><ol class="list vers">` + f.versions.map((x, k) => `<li><span class="ic">${x.v}</span><div><div class="what">Version ${x.v}${x.v === f.ver ? `<span class="tag cur">In use</span>` : ""}<span class="when">${esc(x.when)}</span></div>
       <div class="why">${esc(x.note)}</div>${x.v !== f.ver ? `<button class="b sm" data-restore="${k}"${busy ? " disabled" : ""}>Use this version</button>` : ""}</div></li>`).join("") + `</ol>`;
@@ -795,13 +919,13 @@ function renderSide() {
       <select class="b sm mob" id="pick" aria-label="Workflow"${busy || recording ? " disabled" : ""}>${flows.map((x, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
     <div class="shead"><div class="row"><span class="t">${recording ? "New workflow" : esc(f.name)}</span><span class="pill ${state[0]}">${state[0] === "sch" ? I.clock : ""}${state[1]}</span></div>
       <div class="meta">${recording ? "Recording on " + SITES[tab().site].domain : `${SITES[f.site].domain} · version ${f.ver} · ${f.steps.length} steps`}</div></div>
-    ${recording ? `<div class="recbar">Recording. Do the task on the page.</div>` : `<div class="desc">${esc(f.desc)}</div>`}
+    ${recording ? `<div class="recbar">Recording</div>` : `<div class="desc">${esc(f.desc)}</div>`}
     <div class="ctrl">` + (recording ? `<button class="b pri" id="save"${recording.steps.length ? "" : " disabled"}>Save workflow</button><button class="b" id="cancel">Discard</button>`
-      : busy ? `<button class="b pri" disabled>${I.play}Running…</button><button class="b" id="stop">${I.stop}Stop, I’ll take over</button>`
+      : busy ? `<button class="b pri" disabled>${I.play}Running…</button><button class="b" id="stop">${I.stop}Stop</button>`
       : `<button class="b pri" id="run"${pending ? " disabled" : ""}>${I.play}${rows ? `Run on ${rows} row${rows > 1 ? "s" : ""}` : "Run now"}</button>
         <span class="selwrap">${withClass(I.clock, "i1")}<select id="sched" aria-label="Schedule">${Object.entries(SCHED).map(([k, x]) => `<option value="${k}"${k === f.schedule ? " selected" : ""}>${k === "off" ? "Schedule" : x}</option>`).join("")}</select>${withClass(I.down, "i2")}</span>`) + `</div>
     ${recording ? "" : `<div class="seg" role="tablist"><button role="tab" data-view="steps" aria-selected="${view === "steps"}">Steps</button>${f.inputs ? `<button role="tab" data-view="inputs" aria-selected="${view === "inputs"}">Inputs</button>` : ""}<button role="tab" data-view="runs" aria-selected="${view === "runs"}">History</button></div>`}
-    ${pending ? `<div class="review"><b>The site changed, and AI fixed ${pending.ai} step${pending.ai > 1 ? "s" : ""}.</b> Keep the fixed steps for next time?
+    ${pending ? `<div class="review"><b>AI fixed ${pending.ai} step${pending.ai > 1 ? "s" : ""}.</b> Keep the new steps?
       <div class="diff" style="flex-direction:column;align-items:flex-start">${pending.changes.map(c => Array.isArray(c) ? `<span><s>${v(c[0])}</s> → <b>${v(c[1])}</b></span>` : `<span>${esc(c)}</span>`).join("")}</div>
       <div class="acts"><button class="b sm pri" id="keep">Keep fix</button><button class="b sm" id="undo">Undo</button></div></div>` : ""}
     <div class="body">${body}</div>
@@ -854,7 +978,7 @@ function locate(step) { // find a saved step on the page as it is now; only a si
     let m = c.filter(n => n.dataset.label === step.field);
     if (m.length === 1) return { node:m[0], how:"replay" };
     m = c.filter(n => sim(n.dataset.label, step.field) || (step.type === "select" && [...n.options].some(o => o.value === step.value)));
-    if (m.length === 1) return { node:m[0], how:"free", was:step.field, is:m[0].dataset.label, why:"Same field, new name. Matched it without AI.", fixed:{ ...step, field:m[0].dataset.label } };
+    if (m.length === 1) return { node:m[0], how:"free", was:step.field, is:m[0].dataset.label, why:"Renamed on the site. Matched by name.", fixed:{ ...step, field:m[0].dataset.label } };
     return null;
   }
   const same = all.filter(n => n.dataset.kind === step.kind);
@@ -862,14 +986,14 @@ function locate(step) { // find a saved step on the page as it is now; only a si
   if (m.length === 1) return { node:m[0], how:"replay" };
   m = same.filter(n => step.href ? n.dataset.href === step.href : sim(n.dataset.label, step.label));
   if (m.length === 1) return { node:m[0], how:"free", was:step.label, is:m[0].dataset.label,
-    why:step.href ? "Same link, new name. Matched it without AI." : "Same button, new name. Matched it without AI.", fixed:{ ...step, label:m[0].dataset.label } };
+    why:step.href ? "Renamed on the site. Matched by link." : "Renamed on the site. Matched by name.", fixed:{ ...step, label:m[0].dataset.label } };
   return null;
 }
 function heal(step) { // the AI fix: the labels of the controls to use, in order
   if (step.type === "select" && nodes().some(n => n.dataset.kind === "button" && n.dataset.label === step.value))
-    return { seq:[step.value], was:`${step.field} dropdown`, is:`${step.field} buttons`, why:`The ${step.field} dropdown is now a row of buttons, so AI clicked “${step.value}”.` };
+    return { seq:[step.value], was:`${step.field} dropdown`, is:`${step.field} buttons`, why:`${step.field} is now buttons instead of a dropdown.` };
   const old = step.field || step.label, want = MEANS[old]; if (!want) return null;
-  return { seq:want, was:old, is:want.join(" › "), why:want.length > 1 ? `“${old}” is gone. AI found the same action inside the “${want[0]}” menu.` : `“${old}” is gone. AI matched it to “${want[0]}”, which does the same thing.` };
+  return { seq:want, was:old, is:want.join(" › "), why:want.length > 1 ? `“${old}” no longer exists. AI found it under “${want[0]}”.` : `“${old}” no longer exists. AI matched it to “${want[0]}”.` };
 }
 function ghost(node, html) { // the cursor on the page that shows what autopilot is doing
   const g = $("ghost"); if (!node) { g.classList.remove("on"); return; }
@@ -890,7 +1014,7 @@ let stopReq = false, answer = null, result = null;
 async function act1(f, o, node, step, cap) { // press, but stop and ask first before anything that can't be undone
   if (stopReq) return false;
   if (node.dataset.risk && f.ask) {
-    Object.assign(o, { how:"ask", askLabel:node.dataset.label, ask:`Next it clicks “${node.dataset.label}” on ${SITES[f.site].domain}. That can’t be undone, so it waits for you.` });
+    Object.assign(o, { how:"ask", askLabel:node.dataset.label, ask:`“${node.dataset.label}” can’t be undone.` });
     ghost(node, "Waiting for your OK"); node.classList.add("hl"); renderSide();
     const yes = await new Promise(res => answer = res); answer = null; o.ask = null;
     if (!yes) return false;
@@ -903,25 +1027,32 @@ const NEXT = { type:"click", kind:"button", label:"Next page" };
 
 async function runOnce(f, params) {
   focusSite(f.site, true); out = f.steps.map(s => ({ s:fill(s, params) })); renderTabs(); renderPage(); renderSide();
-  const next = [], changes = [], used = new Set(), paged = []; let ai = 0;
-  const halt = (i, lab) => ({ halted:true, at:i, label:lab, used, paged, ai });
-  const stuck = (i, o, why, short) => { Object.assign(o, { how:"fail", why }); renderSide(); return { ok:false, at:i, why:short, used, paged, ai }; };
+  const next = [], changes = [], used = new Set(), paged = [], memKeys = []; let ai = 0;
+  const halt = (i, lab) => ({ halted:true, at:i, label:lab, used, paged, ai, memKeys });
+  const stuck = (i, o, why, short) => { Object.assign(o, { how:"fail", why }); renderSide(); return { ok:false, at:i, why:short, used, paged, ai, memKeys }; };
   for (let i = 0; i < f.steps.length; i++) {
     if (stopReq) return halt(i);
     const tpl = f.steps[i], s = out[i].s, o = out[i], param = /\{\{/.test(JSON.stringify(tpl)), notes = [];
     o.how = "now"; renderSide(); await wait(200);
-    if (tab().S.loading) { o.why = "Waiting for the page to load…"; ghost(null); renderSide(); while (tab().S.loading) await wait(100); notes.push("The page was slow, so it waited for it to load."); o.why = null; o.waited = true; }
+    if (tab().S.loading) { o.why = "Waiting for the page to load…"; ghost(null); renderSide(); while (tab().S.loading) await wait(100); notes.push("Waited for the page to load."); o.why = null; o.waited = true; }
     let r = locate(s), pages = 0;
     const rec = !r && s.type === "click" && s.kind === "link" && mem.records[f.site + "|" + s.label], direct = rec && rec.act && ruleOn("direct", f.site);
     if (direct) { // memory knows this record's address, so go straight there instead of paging
+      const before = clone(tab().S);
       ghost(null); await wait(300); SITES[f.site].act(tab().S, rec.act); renderTabs(); renderPage(); await wait(300);
-      used.add(direct); usedBy(rec, f.name); next.push(tpl);
-      Object.assign(o, { how:"mem", did:`Opened ${q(s.label)} at ${esc(rec.href)}`, why:[...notes, `Went straight there instead of paging. It learned where ${s.label} lives in “${rec.flows[0]}”.`].join(" ") }); renderSide(); continue;
+      if (SITES[f.site].title(tab().S).startsWith(s.label)) {
+        used.add(direct); usedBy(rec, f.name); next.push(tpl);
+        Object.assign(o, { how:"mem", did:`Opened ${q(s.label)} at ${esc(rec.href)}`, why:[...notes, `Went to its saved address (learned in ${rec.flows[0]}).`].join(" ") }); renderSide(); continue;
+      }
+      // the saved address opened something else: forget it and find the record the long way
+      delete rec.act; delete rec.href; harness.log.unshift({ when:now(), text:`Forgot the address of ${s.label}: it opened a different record.` });
+      notes.push("Its saved address was wrong, so it forgot it."); tab().S = before; renderTabs(); renderPage();
+      r = locate(s);
     }
     while (!r && s.type === "click" && s.kind === "link" && nodes().some(n => n.dataset.act === "next")) { await press(nodes().find(n => n.dataset.act === "next"), NEXT, label(NEXT, "now")); pages++; r = locate(s); }
     if (pages) paged.push({ label:s.label, pages, flow:f.name });
     if (!param) for (let k = 0; k < pages; k++) next.push(NEXT);
-    if (r && pages) { Object.assign(r, { how:"free", fixed:null, was:null, why:`It wasn’t on this page anymore. Autopilot paged ahead and found it ${pages} page${pages > 1 ? "s" : ""} further on. No AI needed.` }); if (!param) changes.push(`Pages ahead to find ${s.label}`); }
+    if (r && pages) { Object.assign(r, { how:"free", fixed:null, was:null, why:`Not on the first page anymore. Found it ${pages} page${pages > 1 ? "s" : ""} on.` }); if (!param) changes.push(`Pages ahead to find ${s.label}`); }
     if (!r) {
       const old = s.label || s.field, key = f.site + "|" + old;
       let lr = mem.renames[key], h;
@@ -929,13 +1060,16 @@ async function runOnce(f, params) {
         delete mem.renames[key]; harness.log.unshift({ when:now(), text:`Forgot that “${old}” is ${lr.seq.join(" › ")}: the page no longer matches.` }); notes.push("What it remembered here was out of date, so it forgot it."); lr = null;
       }
       const rule = lr;
-      if (rule) { usedBy(lr, f.name); h = { seq:lr.seq, was:old, is:lr.seq.join(" › "), why:`From memory, no AI: it learned this in “${lr.from}”.` }; }
+      if (rule) { usedBy(lr, f.name); memKeys.push(key); h = { seq:lr.seq, was:old, is:lr.seq.join(" › "), why:`From memory (learned in ${lr.from}).` }; }
       else { o.why = `Can’t find “${old}” on the page. Asking AI…`; ghost(null); renderSide(); await wait(900); h = heal(s); }
       if (!h) return stuck(i, o, `Can’t find “${old}” on the page, and AI couldn’t work out what replaced it.`, `couldn’t find “${old}”`);
       const did = [];
       for (const lab of h.seq) {
         const n = nodes().find(x => x.dataset.label === lab);
-        if (!n) return stuck(i, o, `${rule ? "Memory" : "AI"} pointed to “${lab}”, but it isn’t on the page.`, `couldn’t find “${lab}”`);
+        if (!n) {
+          if (rule) { delete mem.renames[key]; harness.log.unshift({ when:now(), text:`Forgot that “${old}” is ${lr.seq.join(" › ")}: “${lab}” wasn’t on the page.` }); }
+          return stuck(i, o, `${rule ? "Memory" : "AI"} pointed to “${lab}”, but it isn’t on the page.${rule ? " It forgot that fix." : ""}`, `couldn’t find “${lab}”`);
+        }
         const k = n.dataset.kind, fs = k === "input" || k === "select" || k === "value" ? { ...s, field:lab } : { type:"click", kind:k, label:lab };
         did.push(fs);
         if (!await act1(f, o, n, fs, label(fs, "now"))) return halt(i, lab);
@@ -957,9 +1091,9 @@ async function runOnce(f, params) {
   }
   ghost(null);
   const got = tab().S.last, want = fill(f.expect, params), ok = got === want;
-  out.push({ how:ok ? "ver" : "fail", did:"Checked the result on the page", why:ok ? `It shows ${got}.` : `Expected ${want}, but the page shows ${got || "no change"}.` });
+  out.push({ how:ok ? "ver" : "fail", did:"Checked the result", why:ok ? `Page shows ${got}.` : `Expected ${want}. Page shows ${got || "no change"}.` });
   renderSide();
-  return { ok, got, next, changes, ai, used, paged, at:f.steps.length, why:"the result didn’t match what was recorded" };
+  return { ok, got, next, changes, ai, used, paged, memKeys, at:f.steps.length, why:"the result didn’t match what was recorded" };
 }
 
 async function run() {
@@ -1026,7 +1160,7 @@ $("side").addEventListener("click", e => {
 });
 $("side").addEventListener("change", e => {
   const f = flows[cur];
-  if (e.target.id === "sched") { f.schedule = e.target.value; foot = f.schedule === "off" ? null : { ok:true, text:`Scheduled: ${SCHED[f.schedule]}. It runs in the background and asks you only if it gets stuck.` }; renderSide(); }
+  if (e.target.id === "sched") { f.schedule = e.target.value; foot = f.schedule === "off" ? null : { ok:true, text:`Scheduled: ${SCHED[f.schedule]}.` }; renderSide(); }
   else if (e.target.id === "pick") selectFlow(+e.target.value);
   save();
 });
