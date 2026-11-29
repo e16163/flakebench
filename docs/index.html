@@ -582,16 +582,16 @@ function remember(site, name, info, from) {
 const usedBy = (x, name) => { if (!x.usedBy.includes(name)) x.usedBy.push(name); };
 const ruleOn = (type, site) => harness.rules.find(r => r.on && r.type === type && r.site === site);
 function learn(f, r) {
-  for (const o of out) {
-    if (o.rename && !/\{\{/.test(o.rename.old)) mem.renames[f.site + "|" + o.rename.old] ||= { site:f.site, old:o.rename.old, seq:o.rename.seq, steps:o.rename.steps, from:f.name, when:ago(), usedBy:[], ai:o.how === "ai" };
+  if (r.ok) for (const o of out) { // only a run that passed its result check teaches anything
+    if (o.rename && !/\{\{/.test(o.rename.old)) mem.renames[f.site + "|" + o.rename.old] ||= { site:f.site, old:o.rename.old, seq:o.rename.seq, buttons:o.rename.buttons, steps:o.rename.steps, from:f.name, when:ago(), usedBy:[], ai:true };
     if (o.link) remember(f.site, o.link.label, { href:o.link.href, act:o.link.act }, f.name);
   }
   if (!r.ok && !r.halted) for (const k of r.memKeys || []) if (mem.renames[k]) { // a remembered fix led to a wrong result: never reuse it
     harness.log.unshift({ when:now(), text:`Forgot that “${mem.renames[k].old}” is ${mem.renames[k].seq.join(" › ")}: the run that used it got the wrong result.` }); delete mem.renames[k]; }
   if (out.some(o => o.waited)) mem.slow[f.site] = (mem.slow[f.site] || 0) + 1;
   if (r.ok && r.got) {
-    const m = r.got.match(/^(.+?): (.+)$/), p = r.got.split(" · ");
-    if (m) remember(f.site, m[1], { fact:m[2] }, f.name); else remember(f.site, p[p.length - 1], { fact:p.slice(0, -1).join(" · ").toLowerCase() }, f.name);
+    const m = r.got.match(/^(.+?): (.+)$/);
+    if (m && (f.steps.some(st => st.type === "read") || mem.records[f.site + "|" + m[1]]?.href)) remember(f.site, m[1], { fact:m[2] }, f.name);
   }
   traces.push({ flow:f.name, site:f.site, when:now(), ok:!!r.ok, ai:r.ai || 0, paged:r.paged || [], mem:out.filter(o => o.how === "mem").length });
   for (const rule of r.used || []) { // watch every change it made to itself, and undo the ones that hurt
@@ -600,10 +600,8 @@ function learn(f, r) {
     else if (!r.halted) { rule.bad++; rule.on = false; harness.log.unshift({ when:now(), text:`Turned off “${rule.title}” by itself: a run that used it got stuck.`, kind:"off" }); }
   }
 }
-// seed: what it saw when each workflow was recorded
-flows.forEach(f => f.steps.forEach(s => s.href && remember(f.site, s.label, { href:s.href, act:"open:" + s.href.split("/").pop() }, f.name)));
 // keep what it learned across reloads (this browser only)
-const STORE = "polar-autopilot-v2";
+const STORE = "polar-autopilot-v3";
 function save() { try { localStorage.setItem(STORE, JSON.stringify({ flows:flows.map(({ done, ...f }) => f), mem, traces, harness })); } catch (e) {} }
 function load() {
   try {
@@ -668,7 +666,7 @@ SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#7e3fc0", internal
         const rn = Object.entries(mem.renames).filter(([, x]) => x.site === site), rc = Object.entries(mem.records).filter(([, x]) => x.site === site);
         if (!rn.length && !rc.length && !mem.slow[site]) return "";
         return `<div class="psec">${SITES[site].name} <span class="ms">${SITES[site].domain}${mem.slow[site] ? " · slow to load, so it waits" : ""}</span></div><ul class="mlist">` +
-          rn.map(([k, x]) => item("r:" + k, `“${esc(x.old)}” is now <b>${esc(x.seq.join(" › "))}</b>`, `${x.ai ? "Worked out by AI" : "Matched by name"} in ${esc(x.from)}${x.usedBy.length ? ` · reused by ${esc(x.usedBy.join(", "))}` : ""}`)).join("") +
+          rn.map(([k, x]) => item("r:" + k, x.buttons ? `“${esc(x.old)}” is now a row of <b>buttons</b>` : `“${esc(x.old)}” is now <b>${esc(x.seq.join(" › "))}</b>`, `Worked out by AI in ${esc(x.from)}${x.usedBy.length ? ` · reused by ${esc(x.usedBy.join(", "))}` : ""}`)).join("") +
           rc.map(([k, x]) => item("c:" + k, `${esc(x.name)}${x.fact ? ` · ${esc(x.fact)}` : ""}`, `${x.href ? `At ${esc(x.href)} · ` : ""}seen in ${esc(x.flows.join(", "))}${x.usedBy.length ? ` · opened directly by ${esc(x.usedBy.join(", "))}` : ""}`)).join("") + `</ul>`;
       }).join("") + (n ? "" : `<div class="p-sub">Nothing yet. Run a workflow.</div>`) +
       (harness.log.some(l => l.text.startsWith("Forgot")) ? `<div class="psec">Forgotten</div><ul class="mlist">${harness.log.filter(l => l.text.startsWith("Forgot")).map(l => `<li><div><div class="mt">${esc(l.text)}</div><div class="ms">${esc(l.when)}</div></div></li>`).join("")}</ul>` : "") + `</div>`;
@@ -873,7 +871,7 @@ function locate(step) { // find a saved step on the page as it is now; only a si
 }
 function heal(step) { // the AI fix: the labels of the controls to use, in order
   if (step.type === "select" && nodes().some(n => n.dataset.kind === "button" && n.dataset.label === step.value))
-    return { seq:[step.value], was:`${step.field} dropdown`, is:`${step.field} buttons`, why:`${step.field} is now buttons instead of a dropdown.` };
+    return { seq:[step.value], buttons:true, was:`${step.field} dropdown`, is:`${step.field} buttons`, why:`${step.field} is now buttons instead of a dropdown.` };
   const old = step.field || step.label, want = MEANS[old]; if (!want) return null;
   return { seq:want, was:old, is:want.join(" › "), why:want.length > 1 ? `“${old}” no longer exists. AI found it under “${want[0]}”.` : `“${old}” no longer exists. AI matched it to “${want[0]}”.` };
 }
@@ -938,11 +936,12 @@ async function runOnce(f, params) {
     if (!r) {
       const old = s.label || s.field, key = f.site + "|" + old;
       let lr = mem.renames[key], h;
-      if (lr && !nodes().some(x => x.dataset.label === lr.seq[0])) { // memory is out of date: drop it rather than trust it
+      const seq0 = lr && (lr.buttons ? [s.value] : lr.seq);
+      if (lr && !nodes().some(x => x.dataset.label === seq0[0] && (!lr.buttons || x.dataset.kind === "button"))) { // memory is out of date: drop it rather than trust it
         delete mem.renames[key]; harness.log.unshift({ when:now(), text:`Forgot that “${old}” is ${lr.seq.join(" › ")}: the page no longer matches.` }); notes.push("What it remembered here was out of date, so it forgot it."); lr = null;
       }
       const rule = lr;
-      if (rule) { usedBy(lr, f.name); memKeys.push(key); h = { seq:lr.seq, was:old, is:lr.seq.join(" › "), why:`From memory (learned in ${lr.from}).` }; }
+      if (rule) { usedBy(lr, f.name); memKeys.push(key); h = lr.buttons ? { seq:[s.value], was:`${old} dropdown`, is:`${old} buttons`, why:`From memory (learned in ${lr.from}).` } : { seq:lr.seq, was:old, is:lr.seq.join(" › "), why:`From memory (learned in ${lr.from}).` }; }
       else { o.why = `Can’t find “${old}” on the page. Asking AI…`; ghost(null); renderSide(); await wait(900); h = heal(s); }
       if (!h) return stuck(i, o, `Can’t find “${old}” on the page, and AI couldn’t work out what replaced it.`, `couldn’t find “${old}”`);
       const did = [];
@@ -959,15 +958,14 @@ async function runOnce(f, params) {
       if (!rule) ai++;
       next.push(...did); changes.push([h.was, h.is]);
       Object.assign(o, { how:rule ? "mem" : "ai", was:h.was, is:h.is, why:[...notes, h.why].join(" "), did:did.map((x, k) => k && x.type === "click" ? q(x.label) : label(x, "done")).join(" → "),
-        rename:!rule && MEANS[old] ? { old, seq:h.seq, steps:did } : null });
+        rename:!rule && (MEANS[old] || h.buttons) ? (h.buttons ? { old, seq:["buttons"], buttons:true } : { old, seq:h.seq, steps:did }) : null });
       renderSide(); continue;
     }
     next.push(r.fixed && !param ? r.fixed : tpl);
     if (r.fixed && !param) changes.push([r.was, r.is]);
     const node = r.node, link = node.dataset.href ? { label:node.dataset.label, href:node.dataset.href, act:node.dataset.act } : null;
     if (!await act1(f, o, node, s, label(s, "now"))) return halt(i, node.dataset.label);
-    Object.assign(o, { how:r.how, was:r.was, is:r.is, why:[...notes, r.why].filter(Boolean).join(" ") || null, link,
-      rename:r.fixed && !param && r.was ? { old:r.was, seq:[r.is] } : null });
+    Object.assign(o, { how:r.how, was:r.was, is:r.is, why:[...notes, r.why].filter(Boolean).join(" ") || null, link:pages ? link : null });
     if (s.type === "read") o.did = `${label(s, "done")}: ${tab().S.last.split(": ")[1]}`;
     renderSide();
   }
