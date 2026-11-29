@@ -4,6 +4,25 @@
 
 An independent project built for Polar-style browser agents. It is not made by or affiliated with Polar.
 
+## Try it
+
+**Live demo: https://e16163.github.io/flakebench/** is Workflow autopilot, shown as if it were a built-in browser feature. It has five saved workflows on sites that have changed since each workflow was recorded:
+
+- Update lead stages in a sales CRM
+- Move a job candidate to onsite
+- Reorder your groceries
+- Book dinner for two
+- Watch a price drop
+
+Press Run on any of them. Autopilot replays the steps that still work, fixes the ones that broke, asks before anything that can't be undone, checks the result, and saves the fixed version.
+
+Two things make it more than replay. Both come from Polar's [Frontier Problems](https://polarbrowser.com/blog/frontier-problems):
+
+- **Memory that compounds.** Each fix is remembered by site, so other workflows on that site reuse it without calling the model. A fix that stops matching the page, or that leads to a wrong result, is forgotten, never replayed. Memory survives a reload, and the Memory page shows every fact in plain words, with a Forget button on each.
+- **A harness that improves itself.** Improve reads past runs, proposes a change to its own rules, tests it on the saved workflows, and applies it as a versioned rule that turns itself off if a run that used it gets stuck.
+
+[DEMO.md](DEMO.md) is a 2-minute walkthrough. `pytest tests/test_pages_memory.py` drives the live page in a real browser to check the memory behavior. The AI step is scripted on the public page, so it needs no API key. The bench below runs the same idea against real models.
+
 ## The problem
 
 Polar lets you "save any task as a workflow. Run it on a schedule, or when something happens." Today every one of those runs is a full agent run. A daily workflow repeats the same clicks on the same pages, but it pays for them as new agent work every time: "Credits are used when Polar runs agent work. Longer tasks use more," and when credits run out, "any scheduled workflows skip their runs" ([pricing](https://polarbrowser.com/pricing)). Polar's own [Frontier Problems](https://polarbrowser.com/blog/frontier-problems) post asks the same questions: "Most tasks that our users use Polar for do not require AGI level intelligence. How can we optimize more for speed?", and how to build agents that "self-manage and self-verify".

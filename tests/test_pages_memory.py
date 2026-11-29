@@ -5,7 +5,8 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 PAGE = "file://" + os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "docs", "index.html"))
-DANA, AISHA, LEADS = 2, 3, 1  # indexes in the page's flows list
+LEADS, DANA = 0, 1  # indexes in the page's flows list
+AISHA = 5  # a second hiring workflow each test adds, so a fix learned for Dana can be reused for Aisha
 
 
 @pytest.fixture(scope="module")
@@ -30,6 +31,8 @@ def pg(browser):
 
 
 def run(pg, i, approve=True):
+    if i == AISHA:
+        add_aisha(pg)
     pg.click(f"#nav [data-i='{i}']")
     pg.click("#run")
     while True:
@@ -41,6 +44,16 @@ def run(pg, i, approve=True):
     if pg.locator("#keep").count():
         pg.click("#keep")
     return pg.locator(".body ol.list li").evaluate_all("ls => ls.map(l => l.className)")
+
+
+def add_aisha(pg):
+    pg.evaluate("""() => { const d = flows[1], steps = [{ type:'click', kind:'link', label:'Aisha Khan', href:'/candidates/3' },
+        { type:'click', kind:'button', label:'Advance to Onsite' }, { type:'fill', field:'Note', value:'Great pairing session. Onsite next.' },
+        { type:'click', kind:'button', label:'Post note' }];
+      if (!flows.some(f => f.name === 'Move Aisha Khan to onsite')) flows.push({ ...d, name:'Move Aisha Khan to onsite', ver:1,
+        expect:'Aisha Khan: stage Onsite, comment “Great pairing session. Onsite next.”', steps, runs:[{ when:'Wed', text:'Recorded', how:'replay' }],
+        versions:[{ v:1, when:'Wed', note:'Recorded', steps:clone(steps) }] });
+      renderNav(); }""")
 
 
 def mem(pg):
@@ -143,6 +156,6 @@ def test_forget_everything(pg):
     assert mem(pg)["renames"] == []
 
 
-@pytest.mark.parametrize("i", [4, 5, 6, 7, 8, 9])
+@pytest.mark.parametrize("i", [2, 3, 4])
 def test_everyday_workflows_finish(pg, i):
     assert run(pg, i)[-1] == "ver"

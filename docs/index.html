@@ -7,7 +7,7 @@
 <style>
 :root { --font:"Inter Variable","Inter",ui-sans-serif,system-ui,sans-serif;
   --desk:#dfe3ea; --chrome:#ebf2f9; --url:#f8f8f8; --surface:#ffffff; --hover:#1919190a; --ink:#191919; --ink2:#717171; --ink3:#a0a0a0;
-  --border:#1919190f; --border2:#19191914; --accent:#007aff; --accent-soft:#e6f1ff; --ok:#16803c; --ok-soft:#e9f7ee;
+  --border:#1919190f; --border2:#19191914; --accent:#2f6eeb; --accent-soft:#eaf1fd; --ok:#16803c; --ok-soft:#e9f7ee;
   --warn:#9a5b00; --warn-soft:#fff4e0; --fail:#e40015; --fail-soft:#fdecee; --btn:#191919; --btn-ink:#ffffff; --pop:0 1px 2px #19191914,0 10px 30px #1919191f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --desk:#0b0b0c; --chrome:#1b1e23; --url:#232323; --surface:#141414; --hover:#ffffff0d; --ink:#f3f3f3; --ink2:#a0a0a0; --ink3:#717171;
@@ -71,7 +71,7 @@ button { cursor:pointer; }
 .sp-head { display:flex; align-items:center; gap:10px; padding:14px 14px 4px; }
 .logo { width:30px; height:30px; border-radius:9px; background:var(--surface); box-shadow:0 0 0 1px var(--border2),0 2px 6px #19191912; display:grid; place-items:center; flex:none; }
 .logo svg { width:16px; height:16px; }
-.sp-head .h { font-size:15px; font-weight:500; flex:1; }
+.sp-head .h { font-size:15px; font-weight:500; flex:1; } .sp-head .b { white-space:nowrap; }
 .mob { display:none !important; max-width:160px; }
 .shead { padding:8px 14px 10px; }
 .shead .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -103,15 +103,14 @@ button { cursor:pointer; }
 .list li.now { background:var(--accent-soft); }
 .ic { width:18px; height:18px; border-radius:50%; border:1.5px solid var(--border2); display:grid; place-items:center; font-size:11px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; color:var(--ink3); margin-top:1px; transition:background .2s, border-color .2s; }
 li.replay .ic { background:var(--ink); border-color:var(--ink); color:var(--surface); }
-li.free .ic { background:var(--ok); border-color:var(--ok); color:#fff; }
-li.ai .ic { background:var(--warn); border-color:var(--warn); color:#fff; }
+li.free .ic, li.ai .ic, li.mem .ic, li.ver .ic { background:var(--ink); border-color:var(--ink); color:var(--surface); }
 li.fail .ic { background:var(--fail); border-color:var(--fail); color:#fff; }
 li.now .ic { border-color:var(--accent); border-top-color:transparent; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .what { color:var(--ink); } .why { color:var(--ink2); font-size:12.5px; line-height:18px; margin-top:2px; }
 .param { background:var(--accent-soft); color:var(--accent); border-radius:5px; padding:0 4px; font-size:12.5px; }
 .tag { font-size:12px; font-weight:500; margin-left:8px; white-space:nowrap; color:var(--ink3); }
-.tag.ai { color:var(--warn); } .tag.fail { color:var(--fail); }
+.tag.ai, .tag.mem { color:var(--accent); } .tag.fail { color:var(--fail); }
 .when { color:var(--ink3); font-size:12px; float:right; margin-left:8px; }
 .empty { color:var(--ink3); padding:14px; font-size:13px; display:block !important; }
 table.inp { width:calc(100% - 28px); margin:4px 14px 8px; border-collapse:collapse; font-size:13px; }
@@ -157,7 +156,6 @@ table.inp .del button:hover { background:var(--hover); color:var(--ink); }
 .diff { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px; font-size:12.5px; }
 .diff s { color:var(--ink3); } .diff span { color:var(--ink3); }
 .diff b { font-weight:500; color:var(--ink); background:var(--url); border:1px solid var(--border2); border-radius:6px; padding:0 6px; }
-li.ver .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .tag.ask, .tag.cur { color:var(--accent); }
 .askbox { margin-top:6px; font-size:12.5px; line-height:18px; color:var(--ink2); }
@@ -191,7 +189,7 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .hcard:hover, .hcard:focus-visible { background:var(--hover); outline:none; }
 .hrow { display:flex; align-items:center; gap:8px; } .hn { flex:1; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .hd { color:var(--ink2); font-size:12.5px; line-height:18px; margin:2px 0 4px 22px; }
-.hm { color:var(--ink3); font-size:12px; margin-left:22px; display:flex; align-items:center; gap:4px; flex-wrap:wrap; } .hm svg { width:12px; height:12px; } .hm .fail { color:var(--fail); }
+.hm { color:var(--ink3); font-size:12px; margin-left:22px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .hm svg { width:12px; height:12px; vertical-align:-2px; margin-right:3px; } .hm .fail { color:var(--fail); }
 .mlist { list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--border2); border-radius:12px; }
 .mlist li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--border); }
 .mlist li:last-child { border-bottom:0; } .mt { font-size:13.5px; } .mt b { font-weight:600; } .ms { color:var(--ink2); font-size:12px; font-weight:400; margin-top:1px; }
@@ -202,15 +200,16 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .plog { list-style:none; padding:0; margin:0; font-size:13px; } .plog li { padding:8px 0; border-bottom:1px solid var(--border); display:flex; gap:12px; justify-content:space-between; } .plog .when { float:none; flex:none; }
 .test { color:var(--ink); font-size:12.5px; margin-top:6px; }
 .nav .badge { margin-left:auto; background:var(--accent); color:#fff; font-size:11px; border-radius:99px; padding:0 7px; line-height:18px; }
-li.mem .ic { background:#7e3fc0; border-color:#7e3fc0; color:#fff; } .tag.mem { color:#7e3fc0; }
+
 /* the website in the tab */
 #site { position:relative; flex:1; display:flex; flex-direction:column; background:#fff; color:#1d1d1f; font:13.5px/20px var(--font); overflow:auto;
   --sa:#6941c6; --sa-soft:#f1ecfd; --sa-ink:#5532b0; --sbg:#f8f7fb; --line:#ececf0; --mut:#6e6e78; }
 #site.busy { pointer-events:none; }
 #site.loading > * { opacity:.35; transition:opacity .1s; }
 #site.hirebase { --sa:#0f766e; --sa-soft:#e0f2ef; --sa-ink:#0b5d56; --sbg:#f5f8f8; }
-#site.ledgerly { --sa:#15803d; --sa-soft:#e6f4ea; --sa-ink:#166534; --sbg:#f6f8f6; }
-#site.northwind { --sa:#ea580c; --sa-soft:#fff1e7; --sa-ink:#c2410c; }
+#site.freshcart { --sa:#15803d; --sa-soft:#e6f4ea; --sa-ink:#166534; --sbg:#f6f8f6; }
+#site.tablefor { --sa:#c2410c; --sa-soft:#fdeee6; --sa-ink:#9a3412; --sbg:#faf7f5; }
+#site.parcel { --sa:#1d4ed8; --sa-soft:#e8effd; --sa-ink:#1e40af; --sbg:#f6f8fb; }
 .a-shell { display:grid; grid-template-columns:172px minmax(0,1fr); flex:1; }
 .a-side { background:var(--sbg); border-right:1px solid var(--line); padding:12px 10px; display:flex; flex-direction:column; gap:2px; }
 .a-ws { display:flex; align-items:center; gap:8px; font-weight:600; padding:4px 6px 14px; }
@@ -233,10 +232,10 @@ li.mem .ic { background:#7e3fc0; border-color:#7e3fc0; color:#fff; } .tag.mem { 
 .who { display:inline-flex; align-items:center; gap:8px; }
 .av { width:24px; height:24px; border-radius:50%; display:inline-grid; place-items:center; font-size:10.5px; font-weight:600; color:#fff; flex:none; }
 .av.sm { width:20px; height:20px; font-size:9px; } .av.lg { width:44px; height:44px; font-size:16px; }
-.st { font-size:12px; font-weight:500; border-radius:99px; padding:1px 8px 1px 7px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
-.st::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.st.s0 { background:#f2f2f5; color:#55555f; } .st.s1 { background:#eaf1ff; color:#2f5fd0; } .st.s2 { background:#f1ecfd; color:#6941c6; }
-.st.s3 { background:#e6f4ea; color:#15803d; } .st.s4 { background:#fdecee; color:#c0101f; } .st.s5 { background:#fff4e0; color:#9a5b00; }
+#site .st { font-size:12px; font-weight:500; border-radius:99px; padding:1px 8px 1px 7px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
+#site .st::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+#site .st.s0 { background:#f2f2f5; color:#55555f; } #site .st.s1 { background:#eaf1ff; color:#2f5fd0; } #site .st.s2 { background:#f1ecfd; color:#6941c6; }
+#site .st.s3 { background:#e6f4ea; color:#15803d; } #site .st.s4 { background:#fdecee; color:#c0101f; } #site .st.s5 { background:#fff4e0; color:#9a5b00; }
 .c-link { color:#1d1d1f; background:none; border:0; font:inherit; font-weight:500; padding:0; text-align:left; }
 .c-link:hover { color:var(--sa-ink); text-decoration:underline; text-underline-offset:2px; } .c-link.u { color:var(--sa-ink); }
 .c-btn { font:500 13px var(--font); background:var(--sa); color:#fff; border:0; border-radius:8px; padding:7px 14px; }
@@ -266,42 +265,13 @@ li.mem .ic { background:#7e3fc0; border-color:#7e3fc0; color:#fff; } .tag.mem { 
 .prog-l { display:flex; justify-content:space-between; font-size:11.5px; color:var(--mut); margin-bottom:14px; }
 .skel { height:12px; border-radius:6px; background:linear-gradient(90deg,#f0f0f3,#f8f8fa,#f0f0f3); background-size:200% 100%; animation:sh 1s linear infinite; margin:14px 0; }
 @keyframes sh { to { background-position:-200% 0; } }
-.pol { margin:0; padding-left:18px; color:#4a4a52; font-size:13px; line-height:22px; }
 .c-hint { color:var(--mut); font-size:12.5px; margin-top:8px; }
-/* northwind: a marketing site */
-.w-nav { display:flex; align-items:center; gap:4px; padding:12px 28px; border-bottom:1px solid #f1f1f3; position:sticky; top:0; background:#fffffff0; z-index:1; }
-.w-logo { font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; margin-right:14px; font-size:15px; }
-.w-logo i { width:18px; height:18px; border-radius:50% 50% 50% 4px; background:var(--sa); }
-.c-navl { border:0; background:none; color:#55555f; padding:5px 10px; border-radius:7px; }
-.c-navl:hover { background:#f4f4f6; color:#1d1d1f; } .c-navl.on { color:#1d1d1f; font-weight:500; }
-.w-sp { flex:1; }
-.w-wrap { padding:0 28px 28px; max-width:900px; margin:0 auto; width:100%; }
-.w-hero { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center; padding:40px 0 30px; }
-.w-hero h3 { font-size:32px; line-height:1.1; letter-spacing:-.03em; margin:0 0 12px; font-weight:650; }
-.w-hero p { color:#5f5f69; margin:0 0 18px; font-size:15px; line-height:23px; }
-.w-eye { color:var(--sa-ink); font-weight:600; font-size:12.5px; margin-bottom:10px; }
-.w-shot { border:1px solid #ececf0; border-radius:14px; padding:14px; background:#fff; box-shadow:0 12px 30px #0000000f; font-size:12px; color:var(--mut); }
-.w-shot b { display:block; color:#1d1d1f; font-size:20px; margin-top:2px; }
-.w-bars { display:flex; align-items:flex-end; gap:6px; height:100px; margin-top:12px; } .w-bars span { flex:1; border-radius:4px 4px 0 0; background:var(--sa-soft); } .w-bars span:nth-child(4n+2) { background:var(--sa); }
-.w-logos { display:flex; gap:28px; flex-wrap:wrap; color:#a3a3ab; font-weight:700; letter-spacing:.04em; font-size:13px; padding:12px 0 24px; border-bottom:1px solid #f1f1f3; }
-.w-feats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:24px 0; font-size:13px; color:#5f5f69; } .w-feats b { display:block; color:#1d1d1f; margin-bottom:4px; }
-.w-title { text-align:center; padding:32px 0 20px; } .w-title h3 { font-size:26px; letter-spacing:-.02em; margin:0 0 6px; } .w-title p { margin:0; color:#5f5f69; }
-.w-plans { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.w-plan { border:1px solid #ececf0; border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; position:relative; }
-.w-plan.hot { border-color:var(--sa); box-shadow:0 0 0 3px var(--sa-soft); }
-.w-plan .p { font-size:28px; font-weight:650; letter-spacing:-.02em; } .w-plan .p small { font-size:13px; color:#77777f; font-weight:400; }
-.w-plan ul { list-style:none; padding:0; margin:0 0 6px; font-size:13px; color:#4a4a52; line-height:23px; } .w-plan li::before { content:"✓  "; color:var(--sa); font-weight:700; }
-.w-plan .c-btn { margin-top:auto; }
-.w-badge { position:absolute; top:-10px; right:14px; background:var(--sa); color:#fff; font-size:11px; font-weight:600; border-radius:99px; padding:1px 9px; }
-.w-quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } .w-quote { border:1px solid #ececf0; border-radius:14px; padding:16px; font-size:13.5px; color:#3a3a42; }
-.w-quote .who { margin-top:12px; color:var(--mut); font-size:12.5px; }
-.w-foot { border-top:1px solid #f1f1f3; margin-top:28px; padding-top:16px; color:#9a9aa3; font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 #site .hl { outline:2px solid var(--accent); outline-offset:2px; box-shadow:0 0 0 6px #007aff26; border-radius:8px; }
 @media (max-width:1000px) { .win, .win.collapsed { grid-template-columns:minmax(0,1fr) 330px; } .nav, .lights { display:none; } .mob { display:inline-flex !important; }
   .a-shell { grid-template-columns:minmax(0,1fr); } .a-side { display:none; } .opt { display:none; } }
 @media (max-width:760px) { body { padding:0; } .win, .win.collapsed { border-radius:0; grid-template-columns:1fr; grid-template-rows:44px auto auto; }
   .side { border-left:0; border-top:1px solid var(--border2); } .body { flex:none; } .mob { padding:4px 8px; } #site { min-height:460px; } .tab:not(.on) { display:none; } .tab { width:auto; flex:1; }
-  .a-grid, .w-hero, .w-plans, .w-quotes, .w-feats { grid-template-columns:1fr; } .a-main, .w-wrap { padding-left:16px; padding-right:16px; } .w-nav { padding:10px 12px; overflow:auto; } }
+  .a-grid { grid-template-columns:1fr; } .a-main { padding-left:16px; padding-right:16px; } }
 @media (prefers-reduced-motion: reduce) { li.now .ic { animation:none; } * { transition:none !important; } }
 </style></head>
 <body>
@@ -388,13 +358,12 @@ const CANDS = [["Dana Cole","Senior Backend Engineer","Screen","Nov 12","Referra
 const BASICS = [["Bananas","1 bunch","$1.89"],["Whole milk","1 gal","$4.29"],["Eggs","1 dozen","$3.99"],["Sourdough loaf","1","$6.50"],["Spinach","10 oz","$3.49"],
   ["Chicken thighs","2 lb","$9.98"],["Greek yogurt","32 oz","$5.79"],["Coffee beans","12 oz","$14.99"],["Olive oil","500 ml","$11.48"]];
 const SLOTS = ["Choose a time","Sat 9–11 AM","Sat 11 AM–1 PM","Sun 9–11 AM","Sun 4–6 PM"];
-const PLACES = [{ id:1, name:"Lupa Trattoria", food:"Italian", area:"Park Slope" }, { id:2, name:"Sora Ramen", food:"Japanese", area:"Carroll Gardens" }, { id:3, name:"Little Fig", food:"Mediterranean", area:"Fort Greene" }];
+const PLACES = [{ id:1, name:"Bella Italia", food:"Italian", area:"Park Slope" }, { id:2, name:"Tokyo Ramen House", food:"Japanese", area:"Carroll Gardens" }, { id:3, name:"Garden Cafe", food:"Mediterranean", area:"Fort Greene" }];
 const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
-const LOANS = [["Tide Tables","M. Okafor"],["A Field Guide to Ferns","J. Lindqvist"],["Learning Sourdough","R. Patel"]];
 const SITES = {
-  pipeline: { name:"Pipeline", ws:"Acme Sales", domain:"pipeline.app", fav:"#6941c6", per:5,
+  pipeline: { name:"Sales CRM", ws:"Acme Sales", domain:"crm.example.com", fav:"#6941c6", per:5,
     start:() => ({ db:leadSeed(), view:"list", page:0, lead:null, draft:null, toast:false, last:null }),
-    title(S) { const l = S.view === "lead" && S.db.find(x => x.id === S.lead); return l ? `${l.name} · Pipeline` : { list:"Leads", inbox:"Inbox", calendar:"Calendar" }[S.view] + " · Pipeline"; },
+    title(S) { const l = S.view === "lead" && S.db.find(x => x.id === S.lead); return l ? `${l.name} · Sales CRM` : { list:"Leads", inbox:"Inbox", calendar:"Calendar" }[S.view] + " · Sales CRM"; },
     path(S) { return S.view === "lead" ? "/leads/" + S.lead : S.view === "list" ? "/leads" + (S.page ? "?page=" + (S.page + 1) : "") : "/" + S.view; },
     render(S) {
       let m;
@@ -438,10 +407,10 @@ const SITES = {
     },
     set(S, key, v) { S.draft[key] = v; S.toast = false; } },
 
-  hirebase: { name:"Hirebase", ws:"Acme Talent", domain:"hirebase.io", fav:"#0f766e",
+  hirebase: { name:"Hiring tracker", ws:"Acme Hiring", domain:"hiring.example.com", fav:"#0f766e",
     start:() => ({ cands:CANDS.map((c, i) => ({ id:i + 1, name:c[0], role:c[1], stage:c[2], applied:c[3], src:c[4], loc:c[5],
       notes:i ? [] : [["Uma Patel","Phone screen went well. Strong on APIs.","Nov 18"]] })), view:"list", id:null, menu:false, note:"", toast:null, last:null, loading:true }),
-    title(S) { const c = S.view === "cand" && S.cands.find(x => x.id === S.id); return c ? `${c.name} · Hirebase` : S.view === "jobs" ? "Jobs · Hirebase" : "Candidates · Hirebase"; },
+    title(S) { const c = S.view === "cand" && S.cands.find(x => x.id === S.id); return c ? `${c.name} · Hiring tracker` : S.view === "jobs" ? "Jobs · Hiring tracker" : "Candidates · Hiring tracker"; },
     path(S) { return S.view === "cand" ? "/candidates/" + S.id : "/" + (S.view === "list" ? "candidates" : S.view); },
     render(S) {
       let m;
@@ -477,37 +446,9 @@ const SITES = {
     out(S, c) { S.last = `${c.name}: stage ${c.stage}` + (c.notes.length ? `, comment “${c.notes[c.notes.length - 1][1]}”` : ""); },
     set(S, key, v) { S[key] = v; } },
 
-  ledgerly: { name:"Ledgerly", ws:"Acme Finance", domain:"ledgerly.com", fav:"#15803d",
-    start:() => ({ view:"new", f:{ amount:"", cat:"", desc:"" }, toast:false, err:false, last:null,
-      list:[["Nov 20","Figma seats","Software","$45.00","Approved"],["Nov 14","Train to Boston","Travel","$118.00","Approved"],["Nov 10","Client dinner","Meals","$212.40","Pending"]] }),
-    title(S) { return S.view === "new" ? "New expense · Ledgerly" : "Expenses · Ledgerly"; },
-    path(S) { return S.view === "new" ? "/expenses/new" : "/expenses"; },
-    render(S) {
-      let m;
-      if (S.view === "list") m = head("Expenses", "November") + tbl([["Date","m"],["Description"],["Category","opt m"],["Amount","r"],["Status"]], S.list.map(e => [e[0], esc(e[1]), e[2], e[3], pill(e[4])]));
-      else m = head("New expense", "Sent to Morgan Lee for approval") + `<div class="a-grid"><div class="c-card">` + (S.toast ? `<div class="c-toast">Expense submitted for approval</div>` : "") + (S.err ? `<div class="c-err">Fill in every field.</div>` : "") +
-          `<div class="c-field"><label for="f-amt">Amount (USD)</label><input id="f-amt" inputmode="decimal" placeholder="0.00" data-kind="input" data-key="amount" data-label="Amount (USD)" value="${esc(S.f.amount)}"></div>
-          <div class="c-field"><span class="l">Category</span><div class="c-stages">` + ["Meals","Travel","Software","Office"].map(c => el("button", c, "cat:" + c, "c-btn alt" + (S.f.cat === c ? " sel" : ""), `aria-pressed="${S.f.cat === c}"`)).join("") + `</div></div>
-          <div class="c-field"><label for="f-desc">What was it for?</label><input id="f-desc" placeholder="e.g. Client lunch" data-kind="input" data-key="desc" data-label="What was it for?" value="${esc(S.f.desc)}"></div>
-          ${el("button", "Submit expense", "submit", "c-btn", RISK)}</div>
-          <div class="c-card"><h5>Spending policy</h5><ul class="pol"><li>Meals: up to $40 a person</li><li>Travel: economy fares</li><li>Software: check with IT first</li><li>Receipts needed over $75</li></ul></div></div>`;
-      return shell(this, [["Expenses","list",S.list.length,"receipt"],["New expense","new",null,"plus"]], S.view, m);
-    },
-    act(S, a) {
-      S.toast = false; S.err = false;
-      if (a.startsWith("nav:")) S.view = a.slice(4);
-      else if (a.startsWith("cat:")) S.f.cat = a.slice(4);
-      else if (a === "submit") {
-        const f = S.f; if (!f.amount || !f.cat || !f.desc) { S.err = true; return; }
-        const amt = (+f.amount.replace(/[^0-9.]/g, "")).toFixed(2);
-        S.list.unshift(["Today", f.desc, f.cat, "$" + amt, "Pending"]); S.last = `Submitted $${amt} · ${f.cat} · ${f.desc}`; S.f = { amount:"", cat:"", desc:"" }; S.toast = true;
-      }
-    },
-    set(S, key, v) { S.f[key] = v; S.err = false; } },
-
-  freshcart: { name:"Freshcart", ws:"Riley’s account", domain:"freshcart.com", fav:"#16a34a",
+  freshcart: { name:"Grocery delivery", ws:"Your account", domain:"groceries.example.com", fav:"#16a34a",
     start:() => ({ view:"cart", cart:[], win:SLOTS[0], toast:null, last:null }),
-    title(S) { return S.view === "orders" ? "Orders · Freshcart" : "Cart · Freshcart"; },
+    title(S) { return S.view === "orders" ? "Orders · Grocery delivery" : "Cart · Grocery delivery"; },
     path(S) { return "/" + S.view; },
     render(S) {
       let m;
@@ -532,9 +473,9 @@ const SITES = {
     },
     set(S, key, v) { S[key] = v; S.err = false; } },
 
-  tablefor: { name:"Tablefor", ws:"Brooklyn", domain:"tablefor.com", fav:"#dc2626",
+  tablefor: { name:"Restaurant booking", ws:"Brooklyn", domain:"restaurants.example.com", fav:"#c2410c",
     start:() => ({ view:"list", id:null, f:{ size:"", day:"", time:"7:00 PM" }, booked:[], toast:null, last:null }),
-    title(S) { const r = S.view === "place" && PLACES.find(x => x.id === S.id); return r ? `${r.name} · Tablefor` : S.view === "mine" ? "Reservations · Tablefor" : "Restaurants · Tablefor"; },
+    title(S) { const r = S.view === "place" && PLACES.find(x => x.id === S.id); return r ? `${r.name} · Restaurant booking` : S.view === "mine" ? "Reservations · Restaurant booking" : "Restaurants · Restaurant booking"; },
     path(S) { return S.view === "place" ? "/r/" + S.id : S.view === "mine" ? "/reservations" : "/"; },
     render(S) {
       let m;
@@ -566,126 +507,60 @@ const SITES = {
     },
     set(S, key, v) { S.f[key] = v; S.err = false; } },
 
-  library: { name:"Oakdale Library", ws:"My account", domain:"oakdalelibrary.org", fav:"#0e7490",
-    start:() => ({ view:"holds", due:"Dec 1", toast:null, last:null }),
-    title(S) { return (S.view === "loans" ? "Checked out" : "Holds") + " · Oakdale Library"; },
-    path(S) { return "/account/" + S.view; },
-    render(S) {
-      const m = S.view === "holds" ? head("Holds", "1 item") + tbl([["Title"],["Status"]], [["Small Kitchen Weeknights", "Ready for pickup at Central"]])
-        : head("Checked out", `${LOANS.length} items`, el("button", "Renew all", "renew", "c-btn")) + (S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : "") +
-          tbl([["Title"],["Author","m"],["Due","r"]], LOANS.map(b => [b[0], b[1], S.due]));
-      return shell(this, [["Checked out","loans",LOANS.length,"book"],["Holds","holds",1,"bookmark"]], S.view, m);
-    },
-    act(S, a) {
-      S.toast = null;
-      if (a.startsWith("nav:")) S.view = a.slice(4);
-      else if (a === "renew") { S.due = "Dec 19"; S.last = `Renewed ${LOANS.length} items · due Dec 19`; S.toast = `Renewed ${LOANS.length} items. New due date Dec 19.`; }
-    },
-    set() {} },
-
-  parcel: { name:"Parcel", ws:"Parcel", domain:"parcel.shop", fav:"#4f46e5",
+  parcel: { name:"Online store", ws:"Online store", domain:"shop.example.com", fav:"#1d4ed8",
     start:() => ({ view:"deals", toast:null, last:null }),
-    title(S) { return { deals:"Deals · Parcel", audio:"Audio · Parcel", aria:"Aria wireless headphones · Parcel" }[S.view]; },
+    title(S) { return { deals:"Deals · Online store", audio:"Audio · Online store", aria:"Wireless headphones · Online store" }[S.view]; },
     path(S) { return S.view === "aria" ? "/p/aria" : "/" + S.view; },
     render(S) {
       let m;
       if (S.view === "deals") m = head("Deals this week", "") + tbl([["Item"],["Price","r"]], [["Robot vacuum S2","$249"],["Cast iron skillet, 12 in","$34"],["Desk lamp","$29"]]);
       else if (S.view === "audio") m = head("Audio", "3 products") + tbl([["Product"],["Price","r"]],
-        [[el("link", "Aria wireless headphones", "nav:aria", "c-link", 'data-href="/p/aria"'), "$179"], ["Pod mini speaker", "$59"], ["Studio earbuds", "$99"]]);
-      else m = `<div class="a-crumb">${el("link", "← Audio", "nav:audio", "c-link u")}</div>` + head("Aria wireless headphones", "Noise cancelling · 30-hour battery") +
-        `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}<div data-kind="value" data-label="Aria headphones" data-value="$179" style="font-size:24px;font-weight:600">$179
+        [[el("link", "Wireless headphones", "nav:aria", "c-link", 'data-href="/p/aria"'), "$179"], ["Pod mini speaker", "$59"], ["Studio earbuds", "$99"]]);
+      else m = `<div class="a-crumb">${el("link", "← Audio", "nav:audio", "c-link u")}</div>` + head("Wireless headphones", "Noise cancelling · 30-hour battery") +
+        `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}<div data-kind="value" data-label="Headphones" data-value="$179" style="font-size:24px;font-weight:600">$179
         <s style="font-size:14px;font-weight:400;color:var(--mut)">$229</s></div><div style="margin-top:12px">${el("button", "Add to cart", "cart", "c-btn")}</div></div>`;
       return shell(this, [["Deals","deals",null,"bag"],["Audio","audio",null,"bag"]], S.view === "aria" ? "audio" : S.view, m);
     },
     act(S, a) { S.toast = null; if (a.startsWith("nav:")) S.view = a.slice(4); else if (a === "cart") S.toast = "Added to cart"; },
     read(S, node) { S.last = `${node.dataset.label}: ${node.dataset.value}`; },
-    set() {} },
-
-  northwind: { name:"Northwind", domain:"northwind.io", fav:"#ea580c",
-    start:() => ({ view:"home", last:null, toast:null }),
-    title(S) { return { home:"Northwind · The self-driving data warehouse", plans:"Plans · Northwind", customers:"Customers · Northwind" }[S.view]; },
-    path(S) { return S.view === "home" ? "/" : "/" + S.view; },
-    render(S) {
-      let h = `<div class="w-nav"><span class="w-logo"><i></i>Northwind</span>` + [["Product","home"],["Plans","plans"],["Customers","customers"]].map(([l, k]) => el("link", l, "nav:" + k, "c-navl" + (k === S.view ? " on" : ""))).join("") +
-        `<span class="w-sp"></span>${el("button", "Start free", "cta", "c-btn")}</div><div class="w-wrap">` + (S.toast ? `<div class="c-toast" style="margin-top:14px">${esc(S.toast)}</div>` : "");
-      if (S.view === "home") h += `<div class="w-hero"><div><div class="w-eye">New · Ask questions in plain English</div><h3>The data warehouse that runs itself.</h3>
-        <p>Connect Stripe, Postgres and 200 other sources. Northwind models the data, keeps it fresh, and answers questions in seconds.</p>${el("button", "Book a demo", "demo", "c-btn")}</div>
-        <div class="w-shot">Monthly revenue<b>$1.28M</b><div class="w-bars">${[40,55,48,62,58,70,66,78,74,88,84,96].map(x => `<span style="height:${x}%"></span>`).join("")}</div></div></div>
-        <div class="w-logos"><span>ACME</span><span>GLOBEX</span><span>INITECH</span><span>UMBRELLA</span><span>HOOLI</span></div>
-        <div class="w-feats"><div><b>Sync in minutes</b>200+ connectors, no pipelines to babysit.</div><div><b>Always fresh</b>Models rebuild when the source changes.</div><div><b>Ask anything</b>Plain-English questions become SQL you can check.</div></div>`;
-      else if (S.view === "plans") h += `<div class="w-title"><h3>Pricing that grows with your data</h3><p>Every plan includes unlimited dashboards.</p></div><div class="w-plans">` +
-        [["Starter","$0","/mo",["1 workspace","5 sources","Daily syncs"]],["Pro plan","$49","/mo",["5 workspaces","Unlimited sources","Hourly syncs","AI questions"]],["Business","$129","/mo",["SSO and audit log","15-minute syncs","Priority support"]]].map(p =>
-        `<div class="w-plan${p[0] === "Pro plan" ? " hot" : ""}" data-kind="value" data-label="${p[0]}" data-value="${p[1]}${p[2]}">${p[0] === "Pro plan" ? `<span class="w-badge">Most popular</span>` : ""}<div style="font-weight:600">${p[0].replace(" plan", "")}</div>
-        <div class="p">${p[1]}<small>${p[2]}</small></div><ul>${p[3].map(x => `<li>${x}</li>`).join("")}</ul>${el("button", "Choose " + p[0].replace(" plan", ""), "cta", "c-btn" + (p[0] === "Pro plan" ? "" : " alt"))}</div>`).join("") + `</div>`;
-      else h += `<div class="w-title"><h3>Teams that stopped babysitting pipelines</h3></div><div class="w-quotes">` +
-        [["We replaced three tools with Northwind.","Globex, data team"],["Our board deck builds itself now.","Initech, finance"],["Fresh numbers every hour, zero on-call.","Hooli, analytics"]].map(q => `<div class="w-quote">“${q[0]}”<div class="who">${q[1]}</div></div>`).join("") + `</div>`;
-      return h + `<div class="w-foot"><span>© 2026 Northwind Data, Inc.</span><span>Privacy · Terms · Status</span></div></div>`;
-    },
-    act(S, a) { S.toast = null; if (a.startsWith("nav:")) S.view = a.slice(4); else if (a === "cta") S.toast = "Check your email to finish signing up."; else if (a === "demo") S.toast = "Thanks. We’ll email you to pick a time."; },
-    read(S, node) { S.last = `${node.dataset.label}: ${node.dataset.value}`; },
     set() {} } };
 
 // ---------------------------------------------------------------- saved workflows (most were saved before their site's latest update)
 const flows = [
-  { name:"Qualify Priya Raman", site:"pipeline", project:"Sales", ver:1, schedule:"off", review:false, ask:true, expect:"Priya Raman: stage Qualified",
-    desc:"Finds Priya Raman in Pipeline and moves her lead to Qualified.", done:() => "Priya Raman is now Qualified in Pipeline.",
-    steps:[ { type:"click", kind:"button", label:"Next" }, { type:"click", kind:"link", label:"Priya Raman", href:"/leads/13" },
-      { type:"select", field:"Stage", value:"Qualified" }, { type:"click", kind:"button", label:"Save" } ],
-    runs:[{ when:"Yesterday, 9:02 AM", text:"Priya Raman is now Qualified", how:"replay" }, { when:"Mon, 9:00 AM", text:"Recorded", how:"replay" }] },
-  { name:"Update lead stages", site:"pipeline", project:"Sales", ver:3, schedule:"off", review:false, ask:true, expect:"{{Lead}}: stage {{Stage}}",
-    desc:"Sets the stage of every lead in your list. Edit the list under Inputs.", done:(g, p) => `${p.Lead} is now ${p.Stage}`,
+  { name:"Update lead stages", site:"pipeline", project:"Work", ver:3, schedule:"off", review:false, ask:true, expect:"{{Lead}}: stage {{Stage}}",
+    desc:"Sets the stage of each lead in your list in the sales CRM. Change the list under Inputs.", done:(g, p) => `${p.Lead} is now ${p.Stage}`,
     inputs:{ cols:["Lead","Stage"], rows:[["Ana Costa","Qualified"],["Felix Wagner","Won"],["Sara Ali","Lost"]] },
     steps:[ { type:"click", kind:"link", label:"{{Lead}}" }, { type:"click", kind:"button", label:"{{Stage}}" }, { type:"click", kind:"button", label:"Save changes" } ],
     runs:[{ when:"Nov 21, 4:40 PM", text:"Updated 12 leads", how:"replay" }] },
-  { name:"Move Dana Cole to onsite", site:"hirebase", project:"Recruiting", ver:1, schedule:"off", review:true, ask:true,
+  { name:"Move Dana Cole to onsite", site:"hirebase", project:"Work", ver:1, schedule:"off", review:true, ask:true,
     expect:"Dana Cole: stage Onsite, comment “Strong system design. Onsite next week.”",
-    desc:"Moves Dana Cole to Onsite in Hirebase and posts a note for the team.", done:() => "Dana Cole is in Onsite, and your note is posted.",
+    desc:"Moves Dana Cole to the onsite interview in the hiring tracker and leaves a note for the team.", done:() => "Dana Cole is in Onsite, and your note is posted.",
     steps:[ { type:"click", kind:"link", label:"Dana Cole", href:"/candidates/1" }, { type:"click", kind:"button", label:"Advance to Onsite" },
       { type:"fill", field:"Note", value:"Strong system design. Onsite next week." }, { type:"click", kind:"button", label:"Post note" } ],
-    runs:[{ when:"Tue, 11:20 AM", text:"Recorded", how:"replay" }] },
-  { name:"Move Aisha Khan to onsite", site:"hirebase", project:"Recruiting", ver:1, schedule:"off", review:true, ask:true,
-    expect:"Aisha Khan: stage Onsite, comment “Great pairing session. Onsite next.”",
-    desc:"Moves Aisha Khan to Onsite in Hirebase and posts a note for the team.", done:() => "Aisha Khan is in Onsite, and your note is posted.",
-    steps:[ { type:"click", kind:"link", label:"Aisha Khan", href:"/candidates/3" }, { type:"click", kind:"button", label:"Advance to Onsite" },
-      { type:"fill", field:"Note", value:"Great pairing session. Onsite next." }, { type:"click", kind:"button", label:"Post note" } ],
-    runs:[{ when:"Wed, 3:15 PM", text:"Recorded", how:"replay" }] },
-  { name:"File team lunch expense", site:"ledgerly", project:"Ops", ver:1, schedule:"fri", review:true, ask:true, expect:"Submitted $84.20 · Meals · Team lunch",
-    desc:"Files the Friday team lunch in Ledgerly for approval.", done:() => "Submitted $84.20 for Team lunch under Meals. It’s waiting for approval.",
-    steps:[ { type:"fill", field:"Amount", value:"84.20" }, { type:"select", field:"Category", value:"Meals" },
-      { type:"fill", field:"Description", value:"Team lunch" }, { type:"click", kind:"button", label:"Submit" } ],
-    runs:[{ when:"Fri, 5:00 PM", text:"Submitted $84.20", how:"replay" }, { when:"Nov 14, 5:00 PM", text:"Submitted $84.20", how:"replay" }] },
-  { name:"Check Northwind's Pro price", site:"northwind", project:"Research", ver:1, schedule:"mon", review:false, ask:true, expect:"Pro plan: $49/mo",
-    desc:"Every Monday, reads the Pro price on Northwind’s site so you hear when it changes.",
-    done:g => { const p = g.split(": ")[1]; return `Northwind Pro is ${p}, the same as last week.`; },
-    steps:[ { type:"click", kind:"link", label:"Pricing" }, { type:"read", field:"Pro" } ],
-    runs:[{ when:"Mon, 9:00 AM", text:"Pro is $49/mo", how:"replay" }] } ];
-flows.splice(5, 0,
-  { name:"Reorder weekly groceries", site:"freshcart", project:"Personal", ver:1, schedule:"fri", review:true, ask:true, expect:"Order placed · 9 items · $62.40 · Sat 9–11 AM",
-    desc:"Reorders your usual groceries on Freshcart for Saturday morning.", done:() => "Ordered your usual 9 items for $62.40. They arrive Saturday 9–11 AM.",
+    runs:[{ when:"Tue, 11:20 AM", text:"Recorded", how:"replay" }] } ];
+flows.push(
+  { name:"Reorder my groceries", site:"freshcart", project:"Personal", ver:1, schedule:"fri", review:true, ask:true, expect:"Order placed · 9 items · $62.40 · Sat 9–11 AM",
+    desc:"Reorders your usual 9 items for Saturday morning delivery. Asks before it pays.", done:() => "Ordered your usual 9 items for $62.40. They arrive Saturday 9–11 AM.",
     steps:[ { type:"click", kind:"link", label:"Orders" }, { type:"click", kind:"button", label:"Buy again" },
       { type:"select", field:"Delivery", value:"Sat 9–11 AM" }, { type:"click", kind:"button", label:"Place order" } ],
     runs:[{ when:"Nov 22, 8:00 AM", text:"Ordered 9 items", how:"replay" }] },
-  { name:"Book Friday dinner at Lupa", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Lupa Trattoria · Fri 7:30 PM · 2 people",
-    desc:"Books a table for two at Lupa on Friday at 7:30.", done:() => "Booked a table for 2 at Lupa Trattoria, Friday at 7:30 PM.",
-    steps:[ { type:"click", kind:"link", label:"Lupa", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
+  { name:"Book dinner for two", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Bella Italia · Fri 7:30 PM · 2 people",
+    desc:"Books a table for two at Bella Italia on Friday at 7:30 PM.", done:() => "Booked a table for 2 at Bella Italia, Friday at 7:30 PM.",
+    steps:[ { type:"click", kind:"link", label:"Bella Italia", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
       { type:"select", field:"Time", value:"7:30 PM" }, { type:"click", kind:"button", label:"Book table" } ],
     runs:[{ when:"Nov 14, 6:40 PM", text:"Booked for 2", how:"replay" }] },
-  { name:"Renew library books", site:"library", project:"Personal", ver:1, schedule:"mon", review:false, ask:true, expect:"Renewed 3 items · due Dec 19",
-    desc:"Renews everything you have out from Oakdale Library so nothing goes overdue.", done:() => "Renewed 3 books. They’re now due Dec 19.",
-    steps:[ { type:"click", kind:"link", label:"My loans" }, { type:"click", kind:"button", label:"Renew" } ],
-    runs:[{ when:"Nov 24, 9:00 AM", text:"Renewed 3 items", how:"replay" }] },
-  { name:"Watch headphone price", site:"parcel", project:"Personal", ver:1, schedule:"weekday", review:false, ask:true, expect:"Aria headphones: $179",
-    desc:"Checks the Aria headphones on Parcel every morning so you hear when the price drops.", done:g => `Aria headphones are ${g.split(": ")[1]}, down from $229.`,
-    steps:[ { type:"click", kind:"link", label:"Headphones" }, { type:"click", kind:"link", label:"Aria headphones", href:"/p/aria" }, { type:"read", field:"Aria headphones" } ],
-    runs:[{ when:"Nov 27, 9:00 AM", text:"Aria is $229", how:"replay" }] });
+  { name:"Watch a price drop", site:"parcel", project:"Personal", ver:1, schedule:"weekday", review:false, ask:true, expect:"Headphones: $179",
+    desc:"Checks the price of the headphones you want every morning and tells you when it drops.", done:g => `The headphones are ${g.split(": ")[1]} now, down from $229.`,
+    steps:[ { type:"click", kind:"link", label:"Electronics" }, { type:"click", kind:"link", label:"Headphones", href:"/p/aria" }, { type:"read", field:"Headphones" } ],
+    runs:[{ when:"Nov 27, 9:00 AM", text:"Headphones were $229", how:"replay" }] });
 flows.forEach(f => f.versions = [{ v:f.ver, when:f.runs[f.runs.length - 1].when, note:"Recorded", steps:clone(f.steps) }]);
 // what the healer works out about renamed or moved controls.
 // shortcut: scripted so the page needs no API key; the real feature makes one model call per broken step
-const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"], "Description":["What was it for?"], "Pricing":["Plans"],
-  "Buy again":["Reorder"], "Book table":["Reserve"], "My loans":["Checked out"], "Headphones":["Audio"] };
+const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"], 
+  "Buy again":["Reorder"], "Book table":["Reserve"], "Electronics":["Audio"] };
 const SCHED = { off:"Off", hour:"Every hour", weekday:"Weekdays at 9 AM", mon:"Mondays at 9 AM", fri:"Fridays at 5 PM" };
-const PROJECTS = [["Sales","#dbe7ff","#3b6fd8"],["Recruiting","#dcf2e6","#2f8a57"],["Ops","#fde9d9","#c2410c"],["Research","#efe4fb","#7e3fc0"],["Personal","#fdf0d5","#b45309"]];
-const PROJECT_OF = { pipeline:"Sales", hirebase:"Recruiting", ledgerly:"Ops", northwind:"Research", freshcart:"Personal", tablefor:"Personal", library:"Personal", parcel:"Personal" };
+const PROJECTS = [["Work","#dbe7ff","#3b6fd8"],["Personal","#fdf0d5","#b45309"]];
+const PROJECT_OF = { pipeline:"Work", hirebase:"Work", freshcart:"Personal", tablefor:"Personal", parcel:"Personal" };
 
 // ---------------------------------------------------------------- memory: what autopilot learned from every run, shared by all workflows
 const mem = { renames:{}, records:{}, slow:{} };
@@ -721,7 +596,7 @@ function learn(f, r) {
 // seed: what it saw when each workflow was recorded
 flows.forEach(f => f.steps.forEach(s => s.href && remember(f.site, s.label, { href:s.href, act:"open:" + s.href.split("/").pop() }, f.name)));
 // keep what it learned across reloads (this browser only)
-const STORE = "polar-autopilot-v1";
+const STORE = "polar-autopilot-v2";
 function save() { try { localStorage.setItem(STORE, JSON.stringify({ flows:flows.map(({ done, ...f }) => f), mem, traces, harness })); } catch (e) {} }
 function load() {
   try {
@@ -870,8 +745,8 @@ function label(s, t = "do") { // plain words for a step: to do, doing, done
   if (s.type === "read") return `${W("Read|Reading|Read")} the ${v(s.field)} price`;
   return s.kind === "link" ? `${W("Open|Opening|Opened")} ${q(s.label)}` : `${W("Click|Clicking|Clicked")} ${q(s.label)}`;
 }
-const TAG = { free:"renamed", ai:"AI fix", mem:"memory", fail:"stuck", ask:"waiting for you" };
-const ICON = { replay:"✓", free:"✓", ai:"✓", mem:"✓", ver:"✓", fail:"!", ask:"?", now:"" };
+const TAG = { free:"renamed", ai:"AI fix", mem:"from memory", fail:"stuck", ask:"waiting for you", skip:"skipped" };
+const ICON = { replay:"✓", free:"✓", ai:"✓", mem:"✓", ver:"✓", fail:"!", ask:"?", skip:"–", now:"" };
 function stepLi(o, i) {
   const what = o.did || label(o.s, o.how === "now" ? "now" : ["replay", "free", "ai", "mem"].includes(o.how) ? "done" : "do");
   return `<li class="${o.how || ""}"><span class="ic">${o.how ? ICON[o.how] : i + 1}</span><div>
@@ -1017,7 +892,7 @@ async function act1(f, o, node, step, cap) { // press, but stop and ask first be
     Object.assign(o, { how:"ask", askLabel:node.dataset.label, ask:`“${node.dataset.label}” can’t be undone.` });
     ghost(node, "Waiting for your OK"); node.classList.add("hl"); renderSide();
     const yes = await new Promise(res => answer = res); answer = null; o.ask = null;
-    if (!yes) return false;
+    if (!yes) { Object.assign(o, { how:"skip", why:"You skipped it, so nothing was sent." }); renderSide(); return false; }
     o.how = "now"; renderSide();
   }
   await press(node, step, cap); return true;
@@ -1115,8 +990,9 @@ async function run() {
     if (rowState) { rowState[i] = r.ok ? "ok" : "bad"; await wait(250); }
   }
   busy = false; ghost(null);
+  if (out) out.forEach(o => { if (o.how === "now") Object.assign(o, { how:"skip", did:null, why:"Stopped here." }); });
   const ok = !halted && done === n, changed = !halted && !!next && JSON.stringify(next) !== JSON.stringify(f.steps);
-  const head = halted ? (halted.label && !stopReq ? `You stopped it before “${halted.label}”. Nothing was sent.` : `You took over at step ${halted.at + 1}. The page is yours.`)
+  const head = halted ? (halted.label && !stopReq ? `You stopped it before “${halted.label}”. Nothing was sent.` : `You stopped it at step ${halted.at + 1}. The page is yours.`)
     : ok ? (n > 1 ? `Done for all ${n} rows.` : lines[0][1]) : n > 1 ? `${done} of ${n} rows done. The rest need you.` : "It got stuck and needs you. The workflow wasn’t changed.";
   const entry = { when:now(), text:halted ? "Stopped by you" : ok ? (n > 1 ? `Updated ${n} rows` : head.replace(/\.$/, "")) : "Got stuck", how:halted || !done ? "fail" : ai ? "ai" : memo ? "mem" : fixes ? "free" : "replay" };
   f.runs.unshift(entry);
@@ -1226,6 +1102,6 @@ function saveRecording() {
 }
 
 load(); ideas = triage();
-openTab("pipeline"); openTab("ledgerly"); active = 0; draw();
+openTab("pipeline"); openTab("hirebase"); active = 0; draw();
 </script>
 </body></html>
