@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 PAGE = "file://" + os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "docs", "index.html"))
 LEADS, DANA = 0, 1  # indexes in the page's flows list
-AISHA = 5  # a second hiring workflow each test adds, so a fix learned for Dana can be reused for Aisha
+AISHA = 6  # a second hiring workflow each test adds, so a fix learned for Dana can be reused for Aisha
 
 
 @pytest.fixture(scope="module")
