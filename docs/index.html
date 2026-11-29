@@ -359,7 +359,7 @@ const BASICS = [["Bananas","1 bunch","$1.89"],["Whole milk","1 gal","$4.29"],["E
   ["Chicken thighs","2 lb","$9.98"],["Greek yogurt","32 oz","$5.79"],["Coffee beans","12 oz","$14.99"],["Olive oil","500 ml","$11.48"]];
 const SLOTS = ["Choose a time","Sat 9–11 AM","Sat 11 AM–1 PM","Sun 9–11 AM","Sun 4–6 PM"];
 const PLACES = [{ id:1, name:"Bella Italia", food:"Italian", area:"Park Slope" }, { id:2, name:"Tokyo Ramen House", food:"Japanese", area:"Carroll Gardens" }, { id:3, name:"Garden Cafe", food:"Mediterranean", area:"Fort Greene" }];
-const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
+const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["11:00 AM","11:30 AM","12:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
 const SITES = {
   pipeline: { name:"Sales CRM", ws:"Acme Sales", domain:"crm.example.com", fav:"#6941c6", per:5,
     start:() => ({ db:leadSeed(), view:"list", page:0, lead:null, draft:null, toast:false, last:null }),
@@ -485,9 +485,9 @@ const SITES = {
       else {
         const r = PLACES.find(x => x.id === S.id), chips = (xs, key, pre) => `<div class="c-stages">${xs.map(d => el("button", d, pre + d, "c-btn alt" + (S.f[key] === d ? " sel" : ""), `aria-pressed="${S.f[key] === d}"`)).join("")}</div>`;
         m = `<div class="a-crumb">${el("link", "← Restaurants", "nav:list", "c-link u")}</div>` + head(r.name, `${r.food} · ${r.area}`) +
-          `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}${S.err ? `<div class="c-err">Pick a party size and a night.</div>` : ""}
+          `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}${S.err ? `<div class="c-err">Pick a party size and a day.</div>` : ""}
           <div class="c-field"><span class="l">Party size</span>${chips(["1","2","3","4","5","6"], "size", "size:")}</div>
-          <div class="c-field"><span class="l">Night</span>${chips(NIGHTS, "day", "day:")}</div>
+          <div class="c-field"><span class="l">Day</span>${chips(NIGHTS, "day", "day:")}</div>
           <div class="c-field"><label for="f-seat">Time</label><select id="f-seat" data-kind="select" data-key="time" data-label="Time">${SEATS.map(t => `<option${t === S.f.time ? " selected" : ""}>${t}</option>`).join("")}</select></div>
           ${el("button", "Reserve", "reserve", "c-btn", RISK)}</div>`;
       }
@@ -549,6 +549,11 @@ flows.push(
     steps:[ { type:"click", kind:"link", label:"Bella Italia", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
       { type:"select", field:"Time", value:"7:30 PM" }, { type:"click", kind:"button", label:"Book table" } ],
     runs:[{ when:"Nov 14, 6:40 PM", text:"Booked for 2", how:"replay" }] },
+  { name:"Book Sunday brunch for four", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Garden Cafe · Sun 11:00 AM · 4 people",
+    desc:"Books brunch for four at Garden Cafe on Sunday at 11 AM.", done:() => "Booked a table for 4 at Garden Cafe, Sunday at 11:00 AM.",
+    steps:[ { type:"click", kind:"link", label:"Garden Cafe", href:"/r/3" }, { type:"select", field:"Guests", value:"4" }, { type:"click", kind:"button", label:"Sun" },
+      { type:"select", field:"Time", value:"11:00 AM" }, { type:"click", kind:"button", label:"Book table" } ],
+    runs:[{ when:"Nov 16, 10:05 AM", text:"Booked for 4", how:"replay" }] },
   { name:"Watch a price drop", site:"parcel", project:"Personal", ver:1, schedule:"weekday", review:false, ask:true, expect:"Headphones: $179",
     desc:"Checks the price of the headphones you want every morning and tells you when it drops.", done:g => `The headphones are ${g.split(": ")[1]} now, down from $229.`,
     steps:[ { type:"click", kind:"link", label:"Electronics" }, { type:"click", kind:"link", label:"Headphones", href:"/p/aria" }, { type:"read", field:"Headphones" } ],

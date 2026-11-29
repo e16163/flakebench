@@ -156,6 +156,6 @@ def test_forget_everything(pg):
     assert mem(pg)["renames"] == []
 
 
-@pytest.mark.parametrize("i", [2, 3, 4])
+@pytest.mark.parametrize("i", [2, 3, 4, 5])
 def test_everyday_workflows_finish(pg, i):
     assert run(pg, i)[-1] == "ver"

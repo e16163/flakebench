@@ -6,12 +6,13 @@ An independent project built for Polar-style browser agents. It is not made by o
 
 ## Try it
 
-**Live demo: https://e16163.github.io/flakebench/** is Workflow autopilot, shown as if it were a built-in browser feature. It has five saved workflows on sites that have changed since each workflow was recorded:
+**Live demo: https://e16163.github.io/flakebench/** is Workflow autopilot, shown as if it were a built-in browser feature. It has six saved workflows on sites that have changed since each workflow was recorded:
 
 - Update lead stages in a sales CRM
 - Move a job candidate to onsite
 - Reorder your groceries
 - Book dinner for two
+- Book Sunday brunch for four
 - Watch a price drop
 
 Press Run on any of them. Autopilot replays the steps that still work, fixes the ones that broke, asks before anything that can't be undone, checks the result, and saves the fixed version.
