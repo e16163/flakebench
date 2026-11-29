@@ -18,7 +18,9 @@
   --warn:#f0b35a; --warn-soft:#2e2108; --fail:#f84b4b; --fail-soft:#3a1214; --btn:#f3f3f3; --btn-ink:#191919; --pop:0 10px 30px #000a; }
 * { box-sizing:border-box; }
 html, body { height:100%; }
-body { margin:0; background:var(--desk); color:var(--ink); font:14px/20px var(--font); -webkit-font-smoothing:antialiased; display:flex; padding:16px; }
+body { margin:0; background:linear-gradient(180deg,#d9dde3 0%,#c3c9d1 55%,#b3bac3 100%) fixed; color:var(--ink); font:14px/20px var(--font); -webkit-font-smoothing:antialiased; display:flex; padding:16px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background:var(--desk); } }
+:root[data-theme="dark"] body { background:var(--desk); }
 button, input, select, textarea { font:inherit; color:inherit; }
 button { cursor:pointer; }
 .win { flex:1; display:grid; grid-template-columns:208px minmax(0,1fr) 352px; grid-template-rows:44px minmax(0,1fr); background:var(--chrome);
@@ -110,7 +112,7 @@ li.now .ic { border-color:var(--accent); border-top-color:transparent; animation
 .what { color:var(--ink); } .why { color:var(--ink2); font-size:12.5px; line-height:18px; margin-top:2px; }
 .param { background:var(--accent-soft); color:var(--accent); border-radius:5px; padding:0 4px; font-size:12.5px; }
 .tag { font-size:12px; font-weight:500; margin-left:8px; white-space:nowrap; color:var(--ink3); }
-.tag.ai, .tag.mem { color:var(--accent); } .tag.fail { color:var(--fail); }
+.tag.fail { color:var(--fail); }
 .when { color:var(--ink3); font-size:12px; float:right; margin-left:8px; }
 .empty { color:var(--ink3); padding:14px; font-size:13px; display:block !important; }
 table.inp { width:calc(100% - 28px); margin:4px 14px 8px; border-collapse:collapse; font-size:13px; }
@@ -157,7 +159,7 @@ table.inp .del button:hover { background:var(--hover); color:var(--ink); }
 .diff s { color:var(--ink3); } .diff span { color:var(--ink3); }
 .diff b { font-weight:500; color:var(--ink); background:var(--url); border:1px solid var(--border2); border-radius:6px; padding:0 6px; }
 li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
-.tag.ask, .tag.cur { color:var(--accent); }
+.tag.cur { color:var(--ink2); }
 .askbox { margin-top:6px; font-size:12.5px; line-height:18px; color:var(--ink2); }
 .askbox .acts, .done .acts { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
 .done { margin:4px 14px 14px; padding:12px 0 0; border-top:1px solid var(--border2); }
@@ -756,7 +758,7 @@ function stepLi(o, i) {
   const what = o.did || label(o.s, o.how === "now" ? "now" : ["replay", "free", "ai", "mem"].includes(o.how) ? "done" : "do");
   return `<li class="${o.how || ""}"><span class="ic">${o.how ? ICON[o.how] : i + 1}</span><div>
     <div class="what">${what}${TAG[o.how] ? `<span class="tag ${o.how}">${TAG[o.how]}</span>` : ""}</div>
-    ${o.was ? `<div class="diff"><s>${v(o.was)}</s><span>→</span><b>${v(o.is)}</b></div>` : ""}${o.why ? `<div class="why">${esc(o.why)}</div>` : ""}
+    ${o.was && o.how !== "mem" ? `<div class="why">${o.how === "ai" ? "AI found it" : "Renamed"}: “${v(o.was)}” → “${v(o.is)}”</div>` : ""}${o.why && !(o.was && (o.how === "ai" || o.how === "free")) ? `<div class="why">${esc(o.why)}</div>` : ""}
     ${o.how === "ask" ? `<div class="askbox">${esc(o.ask)}<div class="acts"><button class="b sm pri" id="approve">${esc(o.askLabel)}</button><button class="b sm" id="deny">Skip</button></div></div>` : ""}</div></li>`;
 }
 function resultCard() {
@@ -806,7 +808,7 @@ function renderSide() {
         <span class="selwrap">${withClass(I.clock, "i1")}<select id="sched" aria-label="Schedule">${Object.entries(SCHED).map(([k, x]) => `<option value="${k}"${k === f.schedule ? " selected" : ""}>${k === "off" ? "Schedule" : x}</option>`).join("")}</select>${withClass(I.down, "i2")}</span>`) + `</div>
     ${recording ? "" : `<div class="seg" role="tablist"><button role="tab" data-view="steps" aria-selected="${view === "steps"}">Steps</button>${f.inputs ? `<button role="tab" data-view="inputs" aria-selected="${view === "inputs"}">Inputs</button>` : ""}<button role="tab" data-view="runs" aria-selected="${view === "runs"}">History</button></div>`}
     ${pending ? `<div class="review"><b>AI fixed ${pending.ai} step${pending.ai > 1 ? "s" : ""}.</b> Keep the new steps?
-      <div class="diff" style="flex-direction:column;align-items:flex-start">${pending.changes.map(c => Array.isArray(c) ? `<span><s>${v(c[0])}</s> → <b>${v(c[1])}</b></span>` : `<span>${esc(c)}</span>`).join("")}</div>
+      <div class="why" style="margin-top:6px">${pending.changes.map(c => Array.isArray(c) ? `“${v(c[0])}” → “${v(c[1])}”` : esc(c)).join("<br>")}</div>
       <div class="acts"><button class="b sm pri" id="keep">Keep fix</button><button class="b sm" id="undo">Undo</button></div></div>` : ""}
     <div class="body">${body}</div>
     ${recording ? "" : `<div class="setting"><span id="rv-l">Review AI fixes before saving</span><button class="switch" id="rv" role="switch" aria-checked="${f.review}" aria-labelledby="rv-l"${busy ? " disabled" : ""}></button></div>
