@@ -18,7 +18,7 @@
   --warn:#f0b35a; --warn-soft:#2e2108; --fail:#f84b4b; --fail-soft:#3a1214; --btn:#f3f3f3; --btn-ink:#191919; --pop:0 10px 30px #000a; }
 * { box-sizing:border-box; }
 html, body { height:100%; }
-body { margin:0; background:linear-gradient(180deg,#d9dde3 0%,#c3c9d1 55%,#b3bac3 100%) fixed; color:var(--ink); font:14px/20px var(--font); -webkit-font-smoothing:antialiased; display:flex; padding:16px; }
+body { margin:0; background:radial-gradient(120% 60% at 20% 0%,#eef0ee 0%,transparent 60%),radial-gradient(90% 70% at 85% 100%,#7d8781 0%,transparent 70%),linear-gradient(180deg,#d4d8d6 0%,#b4bbb7 50%,#949c97 100%) fixed; color:var(--ink); font:14px/20px var(--font); letter-spacing:-.002em; -webkit-font-smoothing:antialiased; display:flex; padding:16px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background:var(--desk); } }
 :root[data-theme="dark"] body { background:var(--desk); }
 button, input, select, textarea { font:inherit; color:inherit; }
@@ -73,7 +73,7 @@ button { cursor:pointer; }
 .sp-head { display:flex; align-items:center; gap:10px; padding:14px 14px 4px; }
 .logo { width:30px; height:30px; border-radius:9px; background:var(--surface); box-shadow:0 0 0 1px var(--border2),0 2px 6px #19191912; display:grid; place-items:center; flex:none; }
 .logo svg { width:16px; height:16px; }
-.sp-head .h { font-size:15px; font-weight:500; flex:1; } .sp-head .b { white-space:nowrap; }
+.sp-head .h { font-size:15px; font-weight:500; letter-spacing:-.01em; flex:1; } .sp-head .b { white-space:nowrap; }
 .mob { display:none !important; max-width:160px; }
 .shead { padding:8px 14px 10px; }
 .shead .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -181,10 +181,10 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 #ghost { position:absolute; left:0; top:0; z-index:4; pointer-events:none; opacity:0; display:flex; align-items:flex-start; gap:2px; }
 #ghost.on { opacity:1; transition:transform .45s cubic-bezier(.3,.7,.2,1), opacity .2s; }
 #ghost svg { width:18px; height:18px; filter:drop-shadow(0 1px 2px #0006); flex:none; }
-#gcap { margin-top:14px; background:var(--accent); color:#fff; font-size:12px; font-weight:500; padding:3px 10px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 10px #007aff55; }
+#gcap { margin-top:14px; background:var(--accent); color:#fff; font-size:12px; font-weight:500; padding:3px 10px; border-radius:99px; white-space:nowrap; box-shadow:0 2px 10px #2f6eeb55; }
 /* built-in pages: memory and improve */
 .p-wrap { padding:22px 26px 30px; color:var(--ink); background:var(--surface); flex:1; font:14px/20px var(--font); }
-.p-h { font-size:20px; font-weight:600; margin:0; letter-spacing:-.01em; } .p-sub { color:var(--ink2); margin:2px 0 14px; font-size:13px; }
+.p-h { font-size:22px; font-weight:500; margin:0; letter-spacing:-.02em; } .p-sub { color:var(--ink2); margin:2px 0 14px; font-size:13px; }
 .hsub { color:var(--ink2); font-size:13px; padding:0 14px 12px; line-height:19px; }
 .hlist { padding:0; border-top:1px solid var(--border); }
 .hcard { padding:11px 14px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; }
@@ -205,7 +205,7 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 
 /* the website in the tab */
 #site { position:relative; flex:1; display:flex; flex-direction:column; background:#fff; color:#1d1d1f; font:13.5px/20px var(--font); overflow:auto;
-  --sa:#6941c6; --sa-soft:#f1ecfd; --sa-ink:#5532b0; --sbg:#f8f7fb; --line:#ececf0; --mut:#6e6e78; }
+  --sa:#1f3a5f; --sa-soft:#e8edf4; --sa-ink:#1f3a5f; --sbg:#f8f7fb; --line:#ececf0; --mut:#6e6e78; }
 #site.busy { pointer-events:none; }
 #site.loading > * { opacity:.35; transition:opacity .1s; }
 #site.hirebase { --sa:#0f766e; --sa-soft:#e0f2ef; --sa-ink:#0b5d56; --sbg:#f5f8f8; }
@@ -224,7 +224,7 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .a-main { min-width:0; padding:18px 22px 28px; }
 .a-crumb { margin-bottom:10px; font-size:12.5px; }
 .a-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
-.a-h { font-size:19px; font-weight:600; letter-spacing:-.01em; margin:0; }
+.a-h { font-size:20px; font-weight:500; letter-spacing:-.02em; margin:0; }
 .a-sub { color:var(--mut); font-size:12.5px; margin-top:1px; }
 .a-tbl { width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
 .a-tbl th { text-align:left; font-weight:500; font-size:12px; color:var(--mut); background:#fafafb; padding:7px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
@@ -232,12 +232,12 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .a-tbl tr:last-child td { border-bottom:0; }
 .a-tbl .r { text-align:right; } .a-tbl .m { color:var(--mut); }
 .who { display:inline-flex; align-items:center; gap:8px; }
-.av { width:24px; height:24px; border-radius:50%; display:inline-grid; place-items:center; font-size:10.5px; font-weight:600; color:#fff; flex:none; }
+.av { width:24px; height:24px; border-radius:50%; display:inline-grid; place-items:center; font-size:10.5px; font-weight:500; color:#484848; background:#ececee; flex:none; }
 .av.sm { width:20px; height:20px; font-size:9px; } .av.lg { width:44px; height:44px; font-size:16px; }
 #site .st { font-size:12px; font-weight:500; border-radius:99px; padding:1px 8px 1px 7px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
 #site .st::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
-#site .st.s0 { background:#f2f2f5; color:#55555f; } #site .st.s1 { background:#eaf1ff; color:#2f5fd0; } #site .st.s2 { background:#f1ecfd; color:#6941c6; }
-#site .st.s3 { background:#e6f4ea; color:#15803d; } #site .st.s4 { background:#fdecee; color:#c0101f; } #site .st.s5 { background:#fff4e0; color:#9a5b00; }
+#site .st.s0 { background:#f2f2f5; color:#55555f; } #site .st.s1 { background:#eaf1ff; color:#2f5fd0; } #site .st.s2 { background:#fff4e0; color:#9a5b00; }
+#site .st.s3 { background:#e6f4ea; color:#15803d; } #site .st.s4 { background:#fdecee; color:#c0101f; } #site .st.s5 { background:#f2f2f5; color:#55555f; }
 .c-link { color:#1d1d1f; background:none; border:0; font:inherit; font-weight:500; padding:0; text-align:left; }
 .c-link:hover { color:var(--sa-ink); text-decoration:underline; text-underline-offset:2px; } .c-link.u { color:var(--sa-ink); }
 .c-btn { font:500 13px var(--font); background:var(--sa); color:#fff; border:0; border-radius:8px; padding:7px 14px; }
@@ -268,7 +268,7 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 .skel { height:12px; border-radius:6px; background:linear-gradient(90deg,#f0f0f3,#f8f8fa,#f0f0f3); background-size:200% 100%; animation:sh 1s linear infinite; margin:14px 0; }
 @keyframes sh { to { background-position:-200% 0; } }
 .c-hint { color:var(--mut); font-size:12.5px; margin-top:8px; }
-#site .hl { outline:2px solid var(--accent); outline-offset:2px; box-shadow:0 0 0 6px #007aff26; border-radius:8px; }
+#site .hl { outline:2px solid var(--accent); outline-offset:2px; box-shadow:0 0 0 6px #2f6eeb26; border-radius:8px; }
 @media (max-width:1000px) { .win, .win.collapsed { grid-template-columns:minmax(0,1fr) 330px; } .nav, .lights { display:none; } .mob { display:inline-flex !important; }
   .a-shell { grid-template-columns:minmax(0,1fr); } .a-side { display:none; } .opt { display:none; } }
 @media (max-width:760px) { body { padding:0; } .win, .win.collapsed { border-radius:0; grid-template-columns:1fr; grid-template-rows:44px auto auto; }
@@ -332,8 +332,7 @@ function el(kind, label, act, cls, extra = "") {
 const RISK = 'data-risk="1"'; // sends, posts or submits something that can't be undone
 const STC = { New:"s0", Contacted:"s1", Qualified:"s2", Won:"s3", Lost:"s4", Applied:"s0", Screen:"s1", Onsite:"s2", Offer:"s3", Reject:"s4", Pending:"s5", Approved:"s3" };
 const pill = s => `<span class="st ${STC[s] || "s0"}">${esc(s)}</span>`;
-const AVC = ["#6941c6","#0f766e","#c2410c","#2f5fd0","#b42318","#15803d","#a15c07","#7a5af8"];
-const av = (n, c = "") => `<span class="av ${c}" style="background:${AVC[[...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AVC.length]}">${esc(n.split(" ").map(w => w[0]).join("").slice(0, 2))}</span>`;
+const av = (n, c = "") => `<span class="av ${c}">${esc(n.split(" ").map(w => w[0]).join("").slice(0, 2))}</span>`;
 const money = n => "$" + n.toLocaleString("en-US");
 const tbl = (cols, rows) => `<table class="a-tbl"><thead><tr>${cols.map(c => `<th${c[1] ? ` class="${c[1]}"` : ""}>${c[0]}</th>`).join("")}</tr></thead><tbody>` +
   rows.map(r => `<tr>${r.map((v, i) => `<td${cols[i][1] ? ` class="${cols[i][1]}"` : ""}>${v}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
@@ -346,10 +345,10 @@ const head = (h, sub, right = "") => `<div class="a-head"><div><h3 class="a-h">$
 
 // ---------------------------------------------------------------- the websites
 const STAGES = ["New", "Contacted", "Qualified", "Won", "Lost"], OWNERS = ["Riley", "Uma", "Sam"];
-const LEADS = [["Zoe Hart","Atlas"],["Ravi Nair","Beacon"],["Ella Brooks","Cinder"],["Hugo Laurent","Delta Six"],["June Kim","Evergreen"],["Max Weber","Fable"],
-  ["Ana Costa","Brightline"],["Leo Park","Cobalt AI"],["Mia Chen","Driftwood"],["Omar Haddad","Ember Labs"],["Grace Liu","Helix Robotics"],["Tomás Ruiz","Lumen Health"],
-  ["Priya Raman","Northwind Labs"],["Felix Wagner","Quartz"],["Nina Berg","Arcadia"],["Kai Moore","Fjord"],["Sara Ali","Juniper"],["Ivan Petrov","Kestrel"]];
-const TITLES = ["Head of Ops","VP Engineering","Founder","CTO","IT Director","Product Lead"];
+const LEADS = [["Zoe Hart","Bayside Dental"],["Ravi Nair","Tri-County Roofing"],["Ella Brooks","Brooks & Lowe"],["Hugo Laurent","Laurent Freight"],["June Kim","Old Town Coffee"],["Max Weber","Weber Tool & Die"],
+  ["Ana Costa","Lakeview Rentals"],["Leo Park","Ridgeway Storage"],["Mia Chen","Copper Kettle"],["Omar Haddad","Haddad Auto Body"],["Grace Liu","Westfield Vet"],["Tomás Ruiz","Ruiz Landscaping"],
+  ["Priya Raman","Mapleton Schools"],["Felix Wagner","Fulton Plumbing"],["Nina Berg","Northgate Realty"],["Kai Moore","Summit PT"],["Sara Ali","Crescent Bakery"],["Ivan Petrov","Harbor Marine"]];
+const TITLES = ["Owner","Office Manager","Operations Manager","General Manager","Purchasing","Practice Manager"];
 const ACTS = ["Opened your email","Replied to sequence","Booked a call","Viewed pricing","Filled demo form","No reply yet"];
 const SRC = ["Website","Referral","Outbound","Event"];
 const leadSeed = () => LEADS.map((x, i) => ({ id:i + 1, name:x[0], co:x[1], title:TITLES[i % 6], stage:i < 6 ? "New" : i % 3 ? "Contacted" : "New", owner:OWNERS[i % 3],
@@ -360,10 +359,10 @@ const CANDS = [["Dana Cole","Senior Backend Engineer","Screen","Nov 12","Referra
 const BASICS = [["Bananas","1 bunch","$1.89"],["Whole milk","1 gal","$4.29"],["Eggs","1 dozen","$3.99"],["Sourdough loaf","1","$6.50"],["Spinach","10 oz","$3.49"],
   ["Chicken thighs","2 lb","$9.98"],["Greek yogurt","32 oz","$5.79"],["Coffee beans","12 oz","$14.99"],["Olive oil","500 ml","$11.48"]];
 const SLOTS = ["Choose a time","Sat 9–11 AM","Sat 11 AM–1 PM","Sun 9–11 AM","Sun 4–6 PM"];
-const PLACES = [{ id:1, name:"Bella Italia", food:"Italian", area:"Park Slope" }, { id:2, name:"Tokyo Ramen House", food:"Japanese", area:"Carroll Gardens" }, { id:3, name:"Garden Cafe", food:"Mediterranean", area:"Fort Greene" }];
+const PLACES = [{ id:1, name:"Trattoria Lucia", food:"Italian", area:"Park Slope" }, { id:2, name:"Menya Sato", food:"Ramen", area:"Carroll Gardens" }, { id:3, name:"Halsey Street Kitchen", food:"Brunch", area:"Fort Greene" }];
 const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["11:00 AM","11:30 AM","12:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
 const SITES = {
-  pipeline: { name:"Sales CRM", ws:"Acme Sales", domain:"crm.example.com", fav:"#6941c6", per:5,
+  pipeline: { name:"Sales CRM", ws:"Ferris Supply", domain:"crm.example.com", fav:"#1f3a5f", per:5,
     start:() => ({ db:leadSeed(), view:"list", page:0, lead:null, draft:null, toast:false, last:null }),
     title(S) { const l = S.view === "lead" && S.db.find(x => x.id === S.lead); return l ? `${l.name} · Sales CRM` : { list:"Leads", inbox:"Inbox", calendar:"Calendar" }[S.view] + " · Sales CRM"; },
     path(S) { return S.view === "lead" ? "/leads/" + S.lead : S.view === "list" ? "/leads" + (S.page ? "?page=" + (S.page + 1) : "") : "/" + S.view; },
@@ -372,9 +371,9 @@ const SITES = {
       if (S.view === "list") {
         const a = S.page * this.per, rows = S.db.slice(a, a + this.per), pages = Math.ceil(S.db.length / this.per);
         m = head("Leads", `${S.db.length} leads · Sales pipeline`) +
-          tbl([["Name"],["Company","opt"],["Stage"],["Owner","opt"],["Value","r opt"],["Last activity","opt"]], rows.map(x => [
+          tbl([["Name"],["Company","opt"],["Stage"],["Owner","opt"],["Value","r opt"]], rows.map(x => [
             `<span class="who">${av(x.name, "sm")}${el("link", x.name, "open:" + x.id, "c-link", `data-href="/leads/${x.id}"`)}</span>`, `<span class="m">${esc(x.co)}</span>`, pill(x.stage),
-            `<span class="who">${av(x.owner, "sm")}${x.owner}</span>`, money(x.value), `<span class="m">${x.act} · ${x.ago}d ago</span>`])) +
+            `<span class="who">${av(x.owner, "sm")}${x.owner}</span>`, money(x.value)])) +
           `<div class="c-pager">${S.page > 0 ? el("button", "Previous page", "prev", "c-btn alt") : "<span></span>"}<span>${a + 1}–${a + rows.length} of ${S.db.length}</span>
           ${S.page < pages - 1 ? el("button", "Next page", "next", "c-btn alt") : "<span></span>"}</div>`;
       } else if (S.view === "lead") {
@@ -391,8 +390,8 @@ const SITES = {
           <h5 style="margin-top:18px">Activity</h5><ul class="feed"><li><span class="dot"></span><div>${l.act}<div class="t">${l.ago} days ago</div></div></li>
           <li><span class="dot"></span><div>Added by ${l.owner}<div class="t">Nov 3</div></div></li></ul></div></div>`;
       } else if (S.view === "inbox") m = head("Inbox", "3 unread") + tbl([["From"],["Subject"],["","r m"]],
-        [["Priya Raman","Re: pilot timeline","9:41 AM"],["Leo Park","Pricing for 40 seats","Yesterday"],["Grace Liu","Notes from our intro call","Mon"]].map(r => [`<span class="who">${av(r[0], "sm")}${r[0]}</span>`, r[1], r[2]]));
-      else m = head("Calendar", "Today") + tbl([["Time"],["Meeting"],["With","opt"]], [["10:00 AM","Discovery call","Hugo Laurent"],["2:30 PM","Product demo","Leo Park"]].map(r => [`<span class="m">${r[0]}</span>`, r[1], r[2]]));
+        [["Priya Raman","Re: delivery dates for the fall order","9:41 AM"],["Leo Park","Quote for 3 locations","Yesterday"],["Grace Liu","Thanks for stopping by","Mon"]].map(r => [`<span class="who">${av(r[0], "sm")}${r[0]}</span>`, r[1], r[2]]));
+      else m = head("Calendar", "Today") + tbl([["Time"],["Meeting"],["With","opt"]], [["10:00 AM","Intro call","Hugo Laurent"],["2:30 PM","Site visit","Leo Park"]].map(r => [`<span class="m">${r[0]}</span>`, r[1], r[2]]));
       return shell(this, [["Leads","list",S.db.length,"users"],["Inbox","inbox",3,"inbox"],["Calendar","calendar",null,"cal"]], S.view === "lead" ? "list" : S.view, m);
     },
     act(S, a) {
@@ -409,7 +408,7 @@ const SITES = {
     },
     set(S, key, v) { S.draft[key] = v; S.toast = false; } },
 
-  hirebase: { name:"Hiring tracker", ws:"Acme Hiring", domain:"hiring.example.com", fav:"#0f766e",
+  hirebase: { name:"Hiring tracker", ws:"Ferris Supply", domain:"hiring.example.com", fav:"#0f766e",
     start:() => ({ cands:CANDS.map((c, i) => ({ id:i + 1, name:c[0], role:c[1], stage:c[2], applied:c[3], src:c[4], loc:c[5],
       notes:i ? [] : [["Uma Patel","Phone screen went well. Strong on APIs.","Nov 18"]] })), view:"list", id:null, menu:false, note:"", toast:null, last:null, loading:true }),
     title(S) { const c = S.view === "cand" && S.cands.find(x => x.id === S.id); return c ? `${c.name} · Hiring tracker` : S.view === "jobs" ? "Jobs · Hiring tracker" : "Candidates · Hiring tracker"; },
@@ -546,14 +545,14 @@ flows.push(
     steps:[ { type:"click", kind:"link", label:"Orders" }, { type:"click", kind:"button", label:"Buy again" },
       { type:"select", field:"Delivery", value:"Sat 9–11 AM" }, { type:"click", kind:"button", label:"Place order" } ],
     runs:[{ when:"Nov 22, 8:00 AM", text:"Ordered 9 items", how:"replay" }] },
-  { name:"Book dinner for two", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Bella Italia · Fri 7:30 PM · 2 people",
-    desc:"Books a table for two at Bella Italia on Friday at 7:30 PM.", done:() => "Booked a table for 2 at Bella Italia, Friday at 7:30 PM.",
-    steps:[ { type:"click", kind:"link", label:"Bella Italia", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
+  { name:"Book dinner for two", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Trattoria Lucia · Fri 7:30 PM · 2 people",
+    desc:"Books a table for two at Trattoria Lucia on Friday at 7:30 PM.", done:() => "Booked a table for 2 at Trattoria Lucia, Friday at 7:30 PM.",
+    steps:[ { type:"click", kind:"link", label:"Trattoria Lucia", href:"/r/1" }, { type:"select", field:"Guests", value:"2" }, { type:"click", kind:"button", label:"Fri" },
       { type:"select", field:"Time", value:"7:30 PM" }, { type:"click", kind:"button", label:"Book table" } ],
     runs:[{ when:"Nov 14, 6:40 PM", text:"Booked for 2", how:"replay" }] },
-  { name:"Book Sunday brunch for four", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Garden Cafe · Sun 11:00 AM · 4 people",
-    desc:"Books brunch for four at Garden Cafe on Sunday at 11 AM.", done:() => "Booked a table for 4 at Garden Cafe, Sunday at 11:00 AM.",
-    steps:[ { type:"click", kind:"link", label:"Garden Cafe", href:"/r/3" }, { type:"select", field:"Guests", value:"4" }, { type:"click", kind:"button", label:"Sun" },
+  { name:"Book Sunday brunch for four", site:"tablefor", project:"Personal", ver:1, schedule:"off", review:false, ask:true, expect:"Halsey Street Kitchen · Sun 11:00 AM · 4 people",
+    desc:"Books brunch for four at Halsey Street Kitchen on Sunday at 11 AM.", done:() => "Booked a table for 4 at Halsey Street Kitchen, Sunday at 11:00 AM.",
+    steps:[ { type:"click", kind:"link", label:"Halsey Street Kitchen", href:"/r/3" }, { type:"select", field:"Guests", value:"4" }, { type:"click", kind:"button", label:"Sun" },
       { type:"select", field:"Time", value:"11:00 AM" }, { type:"click", kind:"button", label:"Book table" } ],
     runs:[{ when:"Nov 16, 10:05 AM", text:"Booked for 4", how:"replay" }] },
   { name:"Watch a price drop", site:"parcel", project:"Personal", ver:1, schedule:"weekday", review:false, ask:true, expect:"Headphones: $179",
@@ -657,7 +656,7 @@ function forget(id) {
   ideas = triage();
 }
 
-SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#7e3fc0", internal:true, start:() => ({}), title:() => "Memory", path:() => "",
+SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#191919", internal:true, start:() => ({}), title:() => "Memory", path:() => "",
   render() {
     const sites = Object.keys(SITES).filter(k => !SITES[k].internal), n = Object.keys(mem.renames).length + Object.keys(mem.records).length;
     const item = (id, t, sub) => `<li><div><div class="mt">${t}</div><div class="ms">${sub}</div></div><button class="b sm" data-act="forget:${esc(id)}">Forget</button></li>`;
@@ -672,7 +671,7 @@ SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#7e3fc0", internal
       (harness.log.some(l => l.text.startsWith("Forgot")) ? `<div class="psec">Forgotten</div><ul class="mlist">${harness.log.filter(l => l.text.startsWith("Forgot")).map(l => `<li><div><div class="mt">${esc(l.text)}</div><div class="ms">${esc(l.when)}</div></div></li>`).join("")}</ul>` : "") + `</div>`;
   },
   act(S, a) { if (a.startsWith("forget:")) { forget(a.slice(7)); save(); renderNav(); } }, set() {} };
-SITES.improve = { name:"Improve", domain:"polar://improve", fav:"#16803c", internal:true, start:() => ({ reviewed:null }), title:() => "Improve", path:() => "",
+SITES.improve = { name:"Improve", domain:"polar://improve", fav:"#191919", internal:true, start:() => ({ reviewed:null }), title:() => "Improve", path:() => "",
   render(S) {
     const ai = traces.reduce((a, t) => a + t.ai, 0), stuck = traces.filter(t => !t.ok).length, m = traces.reduce((a, t) => a + t.mem, 0);
     return `<div class="p-wrap"><h3 class="p-h">Improve</h3><div class="p-sub">Changes autopilot suggests after reviewing its runs. Each is checked against your saved workflows and past runs first.</div>
@@ -769,7 +768,7 @@ function resultCard() {
 }
 let home = true;
 function renderHome() {
-  $("side").innerHTML = `<div class="sp-head"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11.5 6.5 8 9 10.5 13 5"/><path d="M10 5h3v3"/></svg></span><span class="h">Autopilot</span></div>
+  $("side").innerHTML = `<div class="sp-head"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h8l-2-2M13 11H5l2 2"/></svg></span><span class="h">Autopilot</span></div>
     <div class="hsub">Reruns tasks you’ve recorded. When a site changes, it fixes the step.</div>
     <div class="ctrl"><button class="b pri" id="record2">${I.rec}Record a task</button></div>
     <div class="body hlist">` + flows.map((f, i) => { const r = f.runs[0];
@@ -794,7 +793,7 @@ function renderSide() {
       <td class="del"><button data-delrow="${ri}" aria-label="Remove row ${ri + 1}"${busy ? " disabled" : ""}>${I.x}</button></td></tr>`).join("") + `</tbody></table>
       <button class="b sm addrow" id="addrow"${busy ? " disabled" : ""}>${I.plus}Add row</button>` + resultCard();
   else body = `<ol class="list" aria-live="polite">` + (out || f.steps.map(s => ({ s }))).map(stepLi).join("") + `</ol>` + resultCard();
-  $("side").innerHTML = `<div class="sp-head"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11.5 6.5 8 9 10.5 13 5"/><path d="M10 5h3v3"/></svg></span><span class="h">Autopilot</span>
+  $("side").innerHTML = `<div class="sp-head"><span class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h8l-2-2M13 11H5l2 2"/></svg></span><span class="h">Autopilot</span>
       <button class="b sm" id="home" aria-label="All workflows"${busy ? " disabled" : ""}>All workflows</button>
       <select class="b sm mob" id="pick" aria-label="Workflow"${busy || recording ? " disabled" : ""}>${flows.map((x, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
     <div class="shead"><div class="row"><span class="t">${recording ? "New workflow" : esc(f.name)}</span><span class="pill ${state[0]}">${state[0] === "sch" ? I.clock : ""}${state[1]}</span></div>

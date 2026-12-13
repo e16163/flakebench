@@ -194,7 +194,7 @@ def test_dropdown_that_became_buttons_is_reused_with_the_new_value(pg):
     run(pg, DINNER)  # learns: Guests is now buttons, "Book table" is now "Reserve"
     steps = run(pg, BRUNCH)
     assert steps[1] == "mem" and steps[4] == "mem" and "ai" not in steps and steps[-1] == "ver"
-    assert pg.evaluate("() => tabs.find(t => t.site === 'tablefor').S.booked.at(-1)") == ["Garden Cafe", "Sun 11:00 AM", "4"]
+    assert pg.evaluate("() => tabs.find(t => t.site === 'tablefor').S.booked.at(-1)") == ["Halsey Street Kitchen", "Sun 11:00 AM", "4"]
     assert pg.evaluate("() => mem.renames['tablefor|Guests'].usedBy") == ["Book Sunday brunch for four"]
 
 
