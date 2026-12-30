@@ -1,12 +1,12 @@
 # polarbench: workflow autopilot for browser agents
 
-**Run a saved browser workflow without paying for AI every time. Record the first run that works, replay it for free, and bring the model back only for the step a site redesign broke.**
+polarbench records a browser workflow the first time it works and replays it without a model after that. If a site redesign breaks a step, the model handles that step only.
 
-An independent project built for Polar-style browser agents. It is not made by or affiliated with Polar.
+This is an independent project for Polar-style browser agents. It is not made by or affiliated with Polar. The repo is named flakebench and the command is `polarbench`.
 
 ## Try it
 
-**Live demo: https://e16163.github.io/flakebench/** is Workflow autopilot, an unofficial concept shown inside a recreation of Polar's interface. It is not affiliated with Polar. Company and restaurant names are real, but every person, deal, booking and price in it is sample data. It has six saved workflows on sites that have changed since each workflow was recorded:
+The [live demo](https://e16163.github.io/flakebench/) is an unofficial concept shown inside a recreation of Polar's interface. Company and restaurant names are real, but every person, deal, booking and price in it is sample data. It has six saved workflows on sites that have changed since each workflow was recorded:
 
 - Update lead stages in a sales CRM
 - Move a job candidate to onsite
@@ -17,10 +17,10 @@ An independent project built for Polar-style browser agents. It is not made by o
 
 Press Run on any of them. Autopilot replays the steps that still work, fixes the ones that broke, asks before anything that can't be undone, checks the result, and saves the fixed version.
 
-Two things make it more than replay. Both come from Polar's [Frontier Problems](https://polarbrowser.com/blog/frontier-problems):
+Two more features come from ideas in Polar's [Frontier Problems](https://polarbrowser.com/blog/frontier-problems) post:
 
-- **Memory that compounds.** Each fix is remembered by site, so other workflows on that site reuse it without calling the model. A fix that stops matching the page, or that leads to a wrong result, is forgotten, never replayed. Memory survives a reload, and Customize › Memory shows every fact in plain words, with a Forget button on each.
-- **A harness that improves itself.** Customize › Improve reads past runs, proposes a change to its own rules, tests it on the saved workflows, and applies it as a versioned rule that turns itself off if a run that used it gets stuck.
+- **Memory.** Each fix is remembered by site, so other workflows on that site reuse it without calling the model. A fix that stops matching the page, or that leads to a wrong result, is forgotten. Memory survives a reload, and Customize › Memory shows every fact in plain words, with a Forget button on each.
+- **Self-tuning rules.** Customize › Improve reads past runs, proposes a change to its own rules, tests it on the saved workflows, and applies it as a versioned rule that turns itself off if a run that used it gets stuck.
 
 [DEMO.md](DEMO.md) is a 2-minute walkthrough. `pytest tests/test_pages_memory.py` drives the live page in a real browser to check the memory behavior. The AI step is scripted on the public page, so it needs no API key. The bench below runs the same idea against real models.
 
@@ -28,7 +28,7 @@ Two things make it more than replay. Both come from Polar's [Frontier Problems](
 
 Polar lets you "save any task as a workflow. Run it on a schedule, or when something happens." Today every one of those runs is a full agent run. A daily workflow repeats the same clicks on the same pages, but it pays for them as new agent work every time: "Credits are used when Polar runs agent work. Longer tasks use more," and when credits run out, "any scheduled workflows skip their runs" ([pricing](https://polarbrowser.com/pricing)). Polar's own [Frontier Problems](https://polarbrowser.com/blog/frontier-problems) post asks the same questions: "Most tasks that our users use Polar for do not require AGI level intelligence. How can we optimize more for speed?", and how to build agents that "self-manage and self-verify".
 
-Nothing on Polar's public pages describes replaying recorded steps, caching or self-repair of saved workflows (checked Nov 26, 2026). Workflows are saved prompts that rerun the agent. Polar does keep "its own notes on how websites work, like where a menu is", and says they aren't shown to users ([memory docs](https://polarbrowser.com/docs/memory), checked Dec 30, 2026). What this adds is steps that replay without the agent, and site notes you can see, check and delete.
+Nothing on Polar's public pages describes replaying recorded steps, caching or self-repair of saved workflows (checked Nov 26, 2026). Workflows are saved prompts that rerun the agent. Polar does keep "its own notes on how websites work, like where a menu is", and says they aren't shown to users ([memory docs](https://polarbrowser.com/docs/memory), checked Dec 30, 2026). polarbench adds steps that replay without the agent, and site notes you can see, check and delete.
 
 ## What autopilot does
 
@@ -50,26 +50,24 @@ Steps that send, reply, archive or delete are marked, so a product can ask befor
 
 ## Results
 
-**Real model numbers (Gemini, free tier): in progress.** They will replace the dry run below.
-
-**Dry run with stand-ins (no model at all).** The agent is the scripted macro and the healer is the scripted stand-in, which knows two generic repairs. This proves the mechanics end to end; it is not evidence about models. 11 tasks × 3 seeds, chaos on.
+There are no real model results yet. The table below is a dry run with no model. The agent is a scripted macro and the healer is a script that knows two generic repairs, so it tests the code and says nothing about how models perform. 11 tasks × 3 seeds, chaos on.
 
 | How it ran | Site | Correct | Steps needing a model, per run | Runs with no model | Verified |
 | --- | --- | --- | --- | --- | --- |
-| Agent every time | as recorded | 33/33 | 8.5 | 0/33 | – |
-| **Autopilot** | as recorded | **33/33** | **0** | **33/33** | 33/33 |
-| Agent every time | after redesign | 6/33 | 4.1 | 0/33 | – |
-| **Autopilot** | after redesign | **33/33** | **0.2** | **30/33** | 33/33 |
+| Agent every time | as recorded | 33/33 | 8.5 | 0/33 | n/a |
+| Autopilot | as recorded | 33/33 | 0 | 33/33 | 33/33 |
+| Agent every time | after redesign | 6/33 | 4.1 | 0/33 | n/a |
+| Autopilot | after redesign | 33/33 | 0.2 | 30/33 | 33/33 |
 
 After the redesign, 3 workflows needed a model once (2 calls for the stage buttons, 1 to open the hidden form), saved version 2, and replayed for free after that. 8 more re-matched renamed elements or moved records for free and saved version 2 too. "Verified but wrong" (autopilot's own check passed, the site's checker failed): 0 of 66. Replay ran about 3× faster than the agent per run.
 
-## The test bench underneath
+## The test site
 
-Autopilot is measured on polarbench's test site. "Pipeline" is a small CRM that misbehaves on purpose: pop-ups, slow loads, new tabs and re-sorting lists, all seeded and logged. `/reset?version=2` turns on a redesign: renamed buttons and fields, six new leads so records move pages, a stage picker that is buttons instead of a dropdown, and the new-event form hidden behind a button. The bench below it runs any agent many times per task and finds the step where runs split, and why.
+Autopilot is measured on "Pipeline", a small CRM built to misbehave. It has pop-ups, slow loads, new tabs and re-sorting lists, all seeded and logged. `/reset?version=2` turns on a redesign: renamed buttons and fields, six new leads so records move pages, a stage picker that is buttons instead of a dropdown, and the new-event form hidden behind a button. The test bench runs any agent many times per task, then finds the step where failing runs split from passing ones and the likely cause.
 
 ## Test bench results
 
-Build the full reports, with every failure, its screenshot and its trace, with `./polarbench report` and `./polarbench compare`. The published site, https://e16163.github.io/flakebench/, is an in-browser autopilot demo.
+Build the full reports, with every failure, its screenshot and its trace, with `./polarbench report` and `./polarbench compare`.
 
 Scripted baseline agent (a recorded macro with simulated model latency), 11 tasks × 5 seeds, same chaos schedule in every row:
 
@@ -80,23 +78,23 @@ Scripted baseline agent (a recorded macro with simulated model latency), 11 task
 | `reresolve` only | 10/55 (18%) | 10–30% | blocking modal |
 | `follow_tab` only | 10/55 (18%) | 10–30% | blocking modal |
 | `overlay` only | 26/55 (47%) | 35–60% | wrong tab, slow render |
-| **All four guards** | **55/55 (100%)** | 93–100% | none |
+| All four guards | 55/55 (100%) | 93–100% | none |
 | Chaos off (control) | 55/55 (100%) | 93–100% | none |
 
 What this shows:
 
-1. **The tasks are fair.** With chaos off the same agent passes every run, so every failure above comes from the environment, not from impossible tasks or broken checkers.
-2. **Failures mask each other.** Fixing only the top cause (modals) lifts the pass rate from 18% to 47%, not to 100%. Once modals stop blocking, the agent gets far enough to hit the next problem (a new tab, a slow inbox). Single-fix evaluations underestimate how much work reliability takes, and also how much a full set of fixes pays off.
-3. **All of it is fixable in the browser layer.** With all four guards the agent matches its chaos-off score: 55/55. None of the guards needs a smarter model.
+1. With chaos off, the same agent passes every run, so the failures above come from the environment. The tasks are possible and the checkers work.
+2. Failures hide other failures. Fixing the top cause (modals) lifts the pass rate from 18% to 47%. Once modals stop blocking, the agent gets far enough to hit the next problem, such as a new tab or a slow inbox.
+3. With all four guards the agent matches its chaos-off score of 55/55. The guards run in the browser and don't use a model.
 
 ![Per-run report: pass rate by task, then every failure at the step where it split](docs/img/report.jpg)
 
-The scripted agent sets a floor and proves the harness works. The interesting numbers come from LLM agents, which you can run for free (below). Real model runs: see `docs/` once they're in.
+The scripted agent is a baseline. You can run LLM agents for free (see [Models](#models-free-options-first)).
 
 ## Quick start
 
 ```bash
-git clone https://github.com/e16163/polarbench && cd polarbench
+git clone https://github.com/e16163/flakebench && cd flakebench
 pip install -r requirements.txt
 python -m playwright install chromium
 
@@ -105,9 +103,11 @@ python -m playwright install chromium
 
 In the dashboard, pick an agent, tasks, runs per task and guards, then press **Start run**. You get a live grid of runs and the agent's current screen. When the run finishes, open the report, or tick two runs and press **Compare**.
 
-**Reading a report.** The top line is the pass rate. Below it, each task shows one square per run (filled means it passed). "Why runs failed" groups failures by cause: a pop-up blocked a click, the page was still loading, the agent was on the wrong tab, a button moved, or the agent just chose wrong. Further down, every failed run is shown at the exact step where it went wrong, with a screenshot, the error, what the agent said, and the full step list.
+### Reading a report
 
-The same from a terminal:
+The top line is the pass rate. Below it, each task shows one square per run (filled means it passed). "Why runs failed" groups failures by cause: a pop-up blocked a click, the page was still loading, the agent was on the wrong tab, a button moved, or the agent just chose wrong. Further down, every failed run is shown at the exact step where it went wrong, with a screenshot, the error, what the agent said, and the full step list.
+
+### From a terminal
 
 ```bash
 ./polarbench run --agent scripted --out runs/scripted                 # free, no key
@@ -123,7 +123,7 @@ The same from a terminal:
 | `gemini` | free tier | `export GEMINI_API_KEY=...` (free at aistudio.google.com/apikey). Default model `gemini-3.5-flash-lite`, paced at 14 requests/min. If the daily quota runs out, the run stops cleanly; rerun the same command with `--resume` the next day. |
 | `ollama` | free, local | `ollama serve` and `ollama pull qwen3:8b`, then `--agent ollama`. Slow on a laptop, and small models score low. |
 | `claude` | paid | `export ANTHROPIC_API_KEY=...`, then `--agent claude --model claude-haiku-5-5 --compact`. Default model `claude-opus-5-5`. |
-| `scripted` | free | No model. A floor, and a smoke test for the harness. |
+| `scripted` | free | No model. A baseline, and a smoke test for the test bench. |
 
 The LLM agents read the same numbered-element view of the page and use the same eight tools (`click`, `type`, `select`, `check`, `goto`, `switch_tab`, `wait`, `done`), so their results are comparable. `--compact` (always on for Gemini and Ollama) sends only the task, a one-line log of past actions and the current page. That keeps every call at about 2 to 3k tokens.
 
@@ -143,7 +143,7 @@ No code changes. The site records what happened from its side and grades the end
 import requests
 ep = requests.post("http://127.0.0.1:5055/api/episode/start",
                    json={"task": "t01_qualify_priya", "seed": 3, "agent": "my-agent"}).json()
-my_agent.run(url=ep["start_url"], instruction=ep["prompt"])     # any browser, any harness
+my_agent.run(url=ep["start_url"], instruction=ep["prompt"])     # any browser
 print(requests.post("http://127.0.0.1:5055/api/episode/finish").json())  # {"passed": ..., "reason": ...}
 ```
 
@@ -220,7 +220,7 @@ Each guard targets one failure class and only uses generic web signals (`aria-bu
 | `overlay` | blocking dialogs | if something covers the target, close it, but only through a non-committal button (Dismiss, Close, Not now, ×), never OK, Confirm or Delete |
 | `follow_tab` | wrong tab | when a click opens a new tab, switch to it |
 
-Every intervention is logged in the trace and shown to the agent ("[overlay: dismissed overlay 'What's new' before acting]"), so nothing happens silently.
+Every intervention is logged in the trace and shown to the agent ("[overlay: dismissed overlay 'What's new' before acting]"), so you can see everything a guard did.
 
 ## How the divergence analysis works
 
@@ -241,19 +241,19 @@ Environmental labels are checked against the chaos log for that run, and the rep
 
 Autopilot:
 
-- **It pays off on repeat work, not one-off research.** A workflow that reads new content and writes something new every run (drafting, summarizing) still needs the model for that part. Autopilot saves the navigation around it, not the thinking.
-- **The redesign is ours.** Version 2 of the test site was written to cover common kinds of change (renames, moved records, a new widget, a hidden form). Real redesigns can be bigger; then healing fails, the full agent finishes, and the workflow is flagged for re-recording.
-- **Checks only see the page.** Verification compares what the page shows after a save with what it showed in the recording. A change the page never shows can't be checked. The benchmark also reports "verified but wrong" against the site's own checker, so this gap is measured, not assumed.
-- **Logins, 2FA and captchas are out of scope.** Replay runs in the same browser session the agent would.
-- **Approvals are marked, not enforced, in this demo.** Steps that send or delete carry a flag and the replay engine has an approval hook; the dashboard and benchmark approve automatically.
+- It helps with repeated work. A workflow that writes something new on every run, such as a draft or a summary, still needs the model for that part. Autopilot only saves the navigation around it.
+- I wrote the redesign. Version 2 of the test site was written to cover common kinds of change (renames, moved records, a new widget, a hidden form). Real redesigns can be bigger. In that case healing fails, the full agent finishes, and the workflow is flagged for re-recording.
+- Checks only see the page. Verification compares what the page shows after a save with what it showed in the recording. A change the page never shows can't be checked. The benchmark also reports "verified but wrong" against the site's own checker, which measures this gap.
+- Logins, 2FA and captchas are out of scope. Replay runs in the same browser session the agent would.
+- The dashboard and benchmark approve every step automatically. Steps that send or delete carry a flag, and the replay engine has an approval hook.
 
 Test bench:
 
-- **The site is synthetic.** It is built to reproduce failure modes seen on real sites, and the guards were tested against the same site. They use only generic signals, but they need validating on real apps before anyone trusts the gains.
-- **The scripted agent never re-plans,** so it exaggerates how much the environment matters. An LLM agent can notice a dialog and close it on its own. Its failure mix will differ, and measuring that is the point of the LLM runs.
-- **5 runs per task is a small sample.** The confidence intervals are wide. Use `--runs 10` or more before drawing per-task conclusions.
-- **Cause labels are heuristics** backed by the chaos log. Anything without an environmental trigger falls into "agent logic", which mixes reasoning errors with gaps in the heuristics.
-- **Bring-your-own-browser traces** come from DOM events. They see clicks and edits, but not an agent's internal retries or keyboard shortcuts, and they have no screenshots.
+- The site is synthetic. It is built to reproduce failure modes seen on real sites, and the guards were tested against the same site. They use only generic signals, but they have not been tested on real apps.
+- The scripted agent never re-plans, so it exaggerates how much the environment matters. An LLM agent can notice a dialog and close it on its own, so its failures will differ.
+- 5 runs per task is a small sample. The confidence intervals are wide. Use `--runs 10` or more before drawing per-task conclusions.
+- Cause labels are heuristics, checked against the chaos log. Anything without an environmental trigger falls into "agent logic", which mixes reasoning errors with gaps in the heuristics.
+- Traces from your own browser come from DOM events. They see clicks and edits, but not an agent's internal retries or keyboard shortcuts, and they have no screenshots.
 
 ## Layout
 
