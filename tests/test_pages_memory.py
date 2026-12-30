@@ -77,14 +77,14 @@ def test_memory_survives_reload(pg):
     run(pg, DANA)
     pg.reload()
     assert "hirebase|Advance to Onsite" in mem(pg)["renames"]
-    pg.click("[data-nav='memory']")
+    pg.click("[data-nav='custom']")
     assert "“Advance to Onsite” is now" in pg.inner_text("#site")
     assert run(pg, AISHA)[1:3] == ["mem", "mem"]
 
 
 def test_forget_removes_a_fix(pg):
     run(pg, DANA)
-    pg.click("[data-nav='memory']")
+    pg.click("[data-nav='custom']")
     pg.click("#site [data-act='forget:r:hirebase|Advance to Onsite']")
     assert "hirebase|Advance to Onsite" not in mem(pg)["renames"]
     steps = run(pg, AISHA)
@@ -100,7 +100,7 @@ def test_stale_fix_is_dropped_not_replayed(pg):
     assert steps[1] == "fail"
     assert "hirebase|Advance to Onsite" not in mem(pg)["renames"]
     assert stage(pg, 3) == "Screen"  # nothing was changed on the record
-    pg.click("[data-nav='memory']")
+    pg.click("[data-nav='custom']")
     assert "Forgotten" in pg.inner_text("#site")
 
 
@@ -131,14 +131,15 @@ def test_newer_facts_replace_older_ones(pg):
     pg.fill("[data-cell='0,1']", "Won")
     run(pg, LEADS)
     assert mem(pg)["records"]["pipeline|Ana Costa"]["fact"] == "stage Won"
-    pg.click("[data-nav='memory']")
+    pg.click("[data-nav='custom']")
     text = pg.inner_text("#site")
     assert "Ana Costa · stage Won" in text and "Ana Costa · stage Qualified" not in text
 
 
 def test_wrong_saved_address_is_forgotten(pg):
     run(pg, LEADS)
-    pg.click("[data-nav='improve']")
+    pg.click("[data-nav='custom']")
+    pg.click("#site [data-act='tab:improve']")
     pg.click("#site [data-act='apply:0']")  # open known leads by their address
     pg.evaluate("() => { mem.records['pipeline|Ana Costa'].act = 'open:9'; }")  # points at Mia Chen
     run(pg, LEADS)
@@ -150,7 +151,7 @@ def test_wrong_saved_address_is_forgotten(pg):
 
 def test_forget_everything(pg):
     run(pg, DANA)
-    pg.click("[data-nav='custom']")
+    pg.click("[data-nav='settings']")
     pg.click("[data-reset]")
     pg.wait_for_load_state()
     assert mem(pg)["renames"] == []
@@ -194,7 +195,7 @@ def test_dropdown_that_became_buttons_is_reused_with_the_new_value(pg):
     run(pg, DINNER)  # learns: Guests is now buttons, "Book table" is now "Reserve"
     steps = run(pg, BRUNCH)
     assert steps[1] == "mem" and steps[4] == "mem" and "ai" not in steps and steps[-1] == "ver"
-    assert pg.evaluate("() => tabs.find(t => t.site === 'tablefor').S.booked.at(-1)") == ["Halsey Street Kitchen", "Sun 11:00 AM", "4"]
+    assert pg.evaluate("() => tabs.find(t => t.site === 'tablefor').S.booked.at(-1)") == ["Zazie", "Sun 11:00 AM", "4"]
     assert pg.evaluate("() => mem.renames['tablefor|Guests'].usedBy") == ["Book Sunday brunch for four"]
 
 
