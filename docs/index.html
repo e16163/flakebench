@@ -620,7 +620,7 @@ function learn(f, r) {
     const m = r.got.match(/^(.+?): (.+)$/);
     if (m && (f.steps.some(st => st.type === "read") || mem.records[f.site + "|" + m[1]]?.href)) remember(f.site, m[1], { fact:m[2] }, f.name);
   }
-  traces.push({ flow:f.name, site:f.site, when:now(), ok:!!r.ok, ai:r.ai || 0, paged:r.paged || [], mem:out.filter(o => o.how === "mem").length });
+  traces.push({ flow:f.name, site:f.site, when:now(), ok:!!r.ok || !!r.halted, ai:r.ai || 0, paged:r.paged || [], mem:out.filter(o => o.how === "mem").length });
   for (const rule of r.used || []) { // watch every change it made to itself, and undo the ones that hurt
     rule.used++;
     if (r.ok) rule.good++;
@@ -782,7 +782,7 @@ const v = x => esc(x).replace(/\{\{(\w+)\}\}/g, '<span class="param">$1</span>')
 const q = x => `“${v(x)}”`;
 function label(s, t = "do") { // plain words for a step: to do, doing, done
   const k = { do:0, now:1, done:2 }[t], W = w => w.split("|")[k];
-  if (s.type === "select") return `${W("Set|Setting|Set")} ${v(s.field)} to ${q(s.value)}`;
+  if (s.type === "select") return `${W("Set|Setting|Set")} ${v(s.field).replace(/ to$/, "")} to ${q(s.value)}`;
   if (s.type === "fill") return `${W("Type|Typing|Typed")} ${q(s.value)} into ${v(s.field)}`;
   if (s.type === "read") return `${W("Read|Reading|Read")} the ${v(s.field)} price`;
   return s.kind === "link" ? `${W("Open|Opening|Opened")} ${q(s.label)}` : `${W("Click|Clicking|Clicked")} ${q(s.label)}`;
@@ -1021,7 +1021,7 @@ async function run() {
   const ok = !halted && done === n, changed = !halted && !!next && JSON.stringify(next) !== JSON.stringify(f.steps);
   const head = halted ? (halted.label && !stopReq ? `You stopped it before “${halted.label}”. Nothing was sent.` : `You stopped it at step ${halted.at + 1}. The page is yours.`)
     : ok ? (n > 1 ? `Done for all ${n} rows.` : lines[0][1]) : n > 1 ? `${done} of ${n} rows done. The rest need you.` : "It got stuck and needs you. The workflow wasn’t changed.";
-  const entry = { when:now(), text:halted ? "Stopped by you" : ok ? (n > 1 ? `Updated ${n} rows` : head.replace(/\.$/, "")) : "Got stuck", how:halted || !done ? "fail" : ai ? "ai" : memo ? "mem" : fixes ? "free" : "replay" };
+  const entry = { when:now(), text:halted ? "Stopped by you" : ok ? (n > 1 ? `Updated ${n} rows` : head.replace(/\.$/, "")) : "Got stuck", how:halted ? "skip" : !done ? "fail" : ai ? "ai" : memo ? "mem" : fixes ? "free" : "replay" };
   f.runs.unshift(entry);
   if (changed && f.review && ai) pending = { next, changes, ai, entry };
   else if (changed) saveVersion(f, next, changes);

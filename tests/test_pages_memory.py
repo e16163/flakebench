@@ -237,3 +237,13 @@ def test_fixes_on_the_page_are_the_recorded_model_answers(pg):
     assert all(w["ok"] for w in rec["workflows"].values())
     assert pg.evaluate("() => MEANS") == {k: v["seq"] for k, v in rec["fixes"].items() if "seq" in v}
     assert [k for k, v in rec["fixes"].items() if v.get("buttons")] == ["Guests"]
+
+
+def test_skipping_a_step_is_not_reported_as_stuck(pg):
+    pg.evaluate("() => { selectFlow(flows.findIndex(f => f.name === 'Reorder my groceries')); window.over = false; run().then(() => window.over = true); }")
+    pg.click("#deny", timeout=20000)
+    pg.wait_for_function("() => window.over")
+    pg.evaluate("() => openInternal('workflows')")
+    assert "Needs attention" not in pg.inner_text("#site")
+    pg.evaluate("() => openInternal('improve')")
+    assert "0 stuck" in pg.inner_text("#site")
