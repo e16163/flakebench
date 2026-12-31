@@ -17,7 +17,7 @@ def post(base, path, body=None):
 
 
 def test_external_agent_is_recorded_and_graded(tmp_path):
-    proc, base = start_server(str(tmp_path / "p.db"), 5093)
+    proc, base = start_server(str(tmp_path / "p.db"), 5094)
     try:
         ep = post(base, "/api/episode/start", {"task": "t09_move_lumen", "seed": 0, "chaos": False,
                                                "agent": "test", "out": str(tmp_path / "out")})

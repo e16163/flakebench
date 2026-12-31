@@ -45,7 +45,7 @@ button { cursor:pointer; }
 .tab .x { width:18px; height:18px; display:grid; place-items:center; border-radius:6px; color:var(--ink2); opacity:0; flex:none; cursor:pointer; }
 .tab .x svg { width:12px; height:12px; } .tab .x:hover { background:var(--hover); color:var(--ink); }
 .tab:hover .x, .tab .x:focus-visible { opacity:1; }
-.fav { width:16px; height:16px; border-radius:4px; flex:none; display:grid; place-items:center; color:#fff; } .fav svg { width:11px; height:11px; } .fav.mark { color:var(--ink); } .fav.mark svg { width:16px; height:16px; }
+.fav { width:16px; height:16px; border-radius:4px; flex:none; display:grid; place-items:center; color:var(--ink2); } .fav svg { width:15px; height:15px; } .fav.mark { color:var(--ink); } .fav.mark svg { width:16px; height:16px; }
 .newtab { margin-left:8px; } .newtab svg { width:14px; height:14px; }
 .nav { display:flex; flex-direction:column; min-height:0; }
 .nscroll { flex:1; overflow:auto; padding:4px 8px 16px; scrollbar-width:none; }
@@ -212,13 +212,17 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 
 /* the website in the tab */
 #site { position:relative; flex:1; display:flex; flex-direction:column; background:#fff; color:#1d1d1f; font:13.5px/20px var(--font); overflow:auto;
-  --sa:#1f3a5f; --sa-soft:#e8edf4; --sa-ink:#1f3a5f; --sbg:#f8f7fb; --line:#ececf0; --mut:#6e6e78; }
+  --sa:#191919; --sa-soft:#1919191a; --sa-ink:#191919; --sbg:#fafafa; --line:#ececf0; --mut:#6e6e78; }
 #site.busy { pointer-events:none; }
 #site.loading > * { opacity:.35; transition:opacity .1s; }
-#site.hirebase { --sa:#0f766e; --sa-soft:#e0f2ef; --sa-ink:#0b5d56; --sbg:#f5f8f8; }
-#site.freshcart { --sa:#15803d; --sa-soft:#e6f4ea; --sa-ink:#166534; --sbg:#f6f8f6; }
-#site.tablefor { --sa:#c2410c; --sa-soft:#fdeee6; --sa-ink:#9a3412; --sbg:#faf7f5; }
-#site.parcel { --sa:#1d4ed8; --sa-soft:#e8effd; --sa-ink:#1e40af; --sbg:#f6f8fb; }
+.t-top { display:flex; align-items:center; gap:20px; height:56px; padding:0 26px; border-bottom:1px solid var(--line); flex:none; }
+.t-top button { border:0; background:none; padding:4px 0; color:var(--mut); } .t-top button:hover, .t-top .on { color:#1d1d1f; } .t-top .on { font-weight:500; }
+.t-logo { display:flex; align-items:center; gap:7px; margin-right:10px; color:var(--sa); font-size:18px; font-weight:600; letter-spacing:-.035em; } .t-logo svg { width:20px; height:20px; } .t-me { margin-left:auto; }
+.t-main { padding:26px 26px 32px; }
+.t-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; } .t-item { display:flex; flex-direction:column; align-items:flex-start; } .t-item .c-link { font-size:15px; margin-top:10px; } .t-item .m { color:var(--mut); }
+.t-art { display:block; width:100%; aspect-ratio:2/1; border-radius:12px; } .t-info .t-art { aspect-ratio:16/10; border-radius:14px; }
+.t-place { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:26px; align-items:start; } .t-place .c-card { padding:20px; box-shadow:0 6px 24px #1d1d1f0f; } .t-place h5 { font-size:16px; letter-spacing:-.015em; } .t-place .c-card > .c-btn { width:100%; padding:10px; margin-top:4px; font-size:14px; }
+.t-h { margin:16px 0 2px; font-size:26px; line-height:32px; font-weight:600; letter-spacing:-.03em; } .t-info p { margin:0 0 6px; color:var(--mut); font-size:14px; }
 .a-shell { display:grid; grid-template-columns:172px minmax(0,1fr); flex:1; }
 .a-side { background:var(--sbg); border-right:1px solid var(--line); padding:12px 10px; display:flex; flex-direction:column; gap:2px; }
 .a-ws { display:flex; align-items:center; gap:8px; font-weight:600; padding:4px 6px 14px; }
@@ -277,7 +281,7 @@ li.ask .ic { background:var(--accent); border-color:var(--accent); color:#fff; }
 @keyframes sh { to { background-position:-200% 0; } }
 .c-hint { color:var(--mut); font-size:12.5px; margin-top:8px; }
 @media (max-width:1000px) { .win, .win.collapsed { grid-template-columns:minmax(0,1fr) 336px; padding-left:6px; } .win.nopanel, .win.collapsed.nopanel { grid-template-columns:minmax(0,1fr) 0; } .nav, .lights { display:none; } .mob { display:inline-flex !important; }
-  .a-shell { grid-template-columns:minmax(0,1fr); } .a-side { display:none; } .opt { display:none; } }
+  .a-shell, .t-place { grid-template-columns:minmax(0,1fr); } .a-side { display:none; } .opt { display:none; } }
 @media (max-width:760px) { body { padding:0; } .win, .win.collapsed, .win.nopanel, .win.collapsed.nopanel { border-radius:0; grid-template-columns:minmax(0,1fr); grid-template-rows:36px auto auto; } .cards { grid-template-columns:1fr; } .whead, .wrow { grid-template-columns:minmax(0,1fr) 76px; } .whead > :not(:first-child), .wrow > :nth-child(n+2):nth-child(-n+4) { display:none; }
   .side { margin:6px 0 0; } .body { flex:none; } .mob { padding:4px 8px; flex:1; min-width:0; } #home { flex:none; } #site { min-height:460px; } .tab:not(.on) { display:none; } .tab { width:auto; flex:1; }
   .a-grid { grid-template-columns:1fr; } .a-main { padding-left:16px; padding-right:16px; } }
@@ -329,8 +333,9 @@ const P = {
   fold:ic24('<path d="M3 7v9a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-6a3 3 0 0 0-3-3h-5l-2.4-3H6a3 3 0 0 0-3 3z"/>', 2),
   gear:ic24('<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/><circle cx="12" cy="12" r="6.4"/>') };
 const MARK = '<svg viewBox="14 14 92 92"><path d="M46.9 49.8a24.3 24.3 0 1 0 23.3 23.6" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="74" cy="46" r="27" fill="currentColor"/></svg>';
-const favOf = s => s && !s.internal ? `<span class="fav" style="background:${s.fav}">${ICO[s.ico]}</span>` : `<span class="fav mark">${MARK}</span>`;
+const favOf = s => s && !s.internal ? `<span class="fav">${ICO[s.ico]}</span>` : `<span class="fav mark">${MARK}</span>`;
 const ICO = {
+  plate:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.6"/></svg>',
   bag:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h10l-.8 9H3.8zM5.5 5V4a2.5 2.5 0 0 1 5 0v1"/></svg>',
   book:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5a1.5 1.5 0 0 1 1.5 1.5v9.5H4.5A1.5 1.5 0 0 1 3 12zM3 12a1.5 1.5 0 0 1 1.5-1.5H12"/></svg>',
   bookmark:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11L8 10.5l-4 3z"/></svg>',
@@ -375,9 +380,15 @@ const BASICS = [["Bananas","1 bunch","$1.89"],["Whole milk","1 gal","$4.29"],["E
   ["Chicken thighs","2 lb","$9.98"],["Greek yogurt","32 oz","$5.79"],["Coffee beans","12 oz","$14.99"],["Olive oil","500 ml","$11.48"]];
 const SLOTS = ["Choose a time","Sat 9–11 AM","Sat 11 AM–1 PM","Sun 9–11 AM","Sun 4–6 PM"];
 const PLACES = [{ id:1, name:"Flour + Water", food:"Italian", area:"Mission" }, { id:2, name:"Mensho Tokyo", food:"Ramen", area:"Tenderloin" }, { id:3, name:"Zazie", food:"Brunch", area:"Cole Valley" }];
+const DISH = { // each restaurant's picture: the table seen from above
+  1:["#edeae4", `<circle cx="200" cy="100" r="74" fill="#fff"/><circle cx="200" cy="100" r="56" fill="#f6f1ea"/><g fill="none" stroke="#e9b44c" stroke-width="6" stroke-linecap="round"><path d="M162 104c4-30 40-42 62-24s14 52-14 54-42-22-28-38 38-10 38 8-22 20-26 8"/><path d="M168 84c18-24 54-20 66 4M170 122c14 18 44 20 58 2"/></g><circle cx="186" cy="84" r="9" fill="#c8412b"/><circle cx="222" cy="112" r="8" fill="#c8412b"/><circle cx="190" cy="122" r="7" fill="#d9573f"/><path d="M204 70c10-8 20-4 22 4-10 4-18 2-22-4zM172 106c-8 6-8 14-2 18 6-6 6-12 2-18z" fill="#4d7c3a"/>`],
+  2:["#edeae4", `<circle cx="200" cy="100" r="76" fill="#23262b"/><circle cx="200" cy="100" r="64" fill="#e39a45"/><circle cx="200" cy="100" r="64" fill="none" stroke="#c97b2a" stroke-width="4"/><g fill="none" stroke="#f8dc97" stroke-width="5" stroke-linecap="round"><path d="M152 112c16-14 28 14 46 0s28 12 48-2M158 126c14-12 26 12 42 0s24 10 38-2M172 140c10-8 18 8 30 0s14 6 24 0"/></g><path d="M214 44l34 14-16 40-34-14z" fill="#20352b"/><ellipse cx="172" cy="80" rx="21" ry="16" fill="#fff8ea"/><circle cx="173" cy="80" r="9" fill="#f0932b"/><g fill="#5d9345"><circle cx="206" cy="102" r="4"/><circle cx="218" cy="108" r="4"/><circle cx="232" cy="98" r="4"/><circle cx="194" cy="110" r="3.5"/></g>`],
+  3:["#edeae4", `<circle cx="200" cy="100" r="74" fill="#fff"/><circle cx="200" cy="100" r="57" fill="#f3f6f7"/><circle cx="184" cy="94" r="33" fill="#d58f45"/><circle cx="184" cy="94" r="27" fill="#edb566"/><rect x="174" y="84" width="19" height="17" rx="3" fill="#fbe58d" transform="rotate(12 184 92)"/><path d="M206 112c-6-16 16-24 26-14 14-2 18 14 8 20 0 14-20 16-24 6-8 2-14-6-10-12z" fill="#fff" stroke="#e8e3da" stroke-width="2"/><circle cx="224" cy="113" r="9" fill="#f5a623"/><g fill="#c23b52"><circle cx="226" cy="74" r="6"/><circle cx="237" cy="82" r="5"/><circle cx="178" cy="136" r="5"/></g>`] };
+const dish = r => `<svg class="t-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="${DISH[r.id][0]}"/><ellipse cx="205" cy="112" rx="80" ry="76" fill="#0000001a"/>${DISH[r.id][1]}
+  <g fill="#8d8f94"><rect x="92" y="78" width="5" height="86" rx="2.5"/><path d="M84 40h3v24h4V40h3v24h4V40h3v28c0 10-3 14-8 14s-9-4-9-14z"/><rect x="303" y="104" width="5" height="60" rx="2.5"/><path d="M303 40c10 4 13 40 5 64h-5z"/></g><circle cx="352" cy="50" r="26" fill="#ffffff8c"/><circle cx="352" cy="50" r="19" fill="#ffffffb0"/></svg>`;
 const NIGHTS = ["Thu","Fri","Sat","Sun"], SEATS = ["11:00 AM","11:30 AM","12:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM"];
 const SITES = {
-  pipeline: { name:"Sales CRM", ws:"Polar", domain:"crm.example.com", ico:"users", fav:"#1f3a5f", per:5,
+  pipeline: { name:"Sales CRM", ws:"Polar", domain:"crm.example.com", ico:"users", per:5,
     start:() => ({ db:leadSeed(), view:"list", page:0, lead:null, draft:null, toast:false, last:null }),
     title(S) { const l = S.view === "lead" && S.db.find(x => x.id === S.lead); return l ? `${l.name} · Sales CRM` : { list:"Leads", inbox:"Inbox", calendar:"Calendar" }[S.view] + " · Sales CRM"; },
     path(S) { return S.view === "lead" ? "/leads/" + S.lead : S.view === "list" ? "/leads" + (S.page ? "?page=" + (S.page + 1) : "") : "/" + S.view; },
@@ -423,7 +434,7 @@ const SITES = {
     },
     set(S, key, v) { S.draft[key] = v; S.toast = false; } },
 
-  hirebase: { name:"Hiring tracker", ws:"Polar", domain:"hiring.example.com", ico:"brief", fav:"#0f766e",
+  hirebase: { name:"Hiring tracker", ws:"Polar", domain:"hiring.example.com", ico:"brief",
     start:() => ({ cands:CANDS.map((c, i) => ({ id:i + 1, name:c[0], role:c[1], stage:c[2], applied:c[3], src:c[4], loc:c[5],
       notes:i ? [] : [["Uma Patel","Phone screen went well. Strong on APIs.","Nov 18"]] })), view:"list", id:null, menu:false, note:"", toast:null, last:null, loading:true }),
     title(S) { const c = S.view === "cand" && S.cands.find(x => x.id === S.id); return c ? `${c.name} · Hiring tracker` : S.view === "jobs" ? "Jobs · Hiring tracker" : "Candidates · Hiring tracker"; },
@@ -462,7 +473,7 @@ const SITES = {
     out(S, c) { S.last = `${c.name}: stage ${c.stage}` + (c.notes.length ? `, comment “${c.notes[c.notes.length - 1][1]}”` : ""); },
     set(S, key, v) { S[key] = v; } },
 
-  freshcart: { name:"Grocery delivery", ws:"Your account", domain:"groceries.example.com", ico:"bag", fav:"#16a34a",
+  freshcart: { name:"Grocery delivery", ws:"Your account", domain:"groceries.example.com", ico:"bag",
     start:() => ({ view:"cart", cart:[], win:SLOTS[0], toast:null, last:null }),
     title(S) { return S.view === "orders" ? "Orders · Grocery delivery" : "Cart · Grocery delivery"; },
     path(S) { return "/" + S.view; },
@@ -489,25 +500,26 @@ const SITES = {
     },
     set(S, key, v) { S[key] = v; S.err = false; } },
 
-  tablefor: { name:"Restaurant booking", ws:"San Francisco", domain:"restaurants.example.com", ico:"cal", fav:"#c2410c",
+  tablefor: { name:"Restaurant booking", domain:"restaurants.example.com", ico:"plate",
     start:() => ({ view:"list", id:null, f:{ size:"", day:"", time:"7:00 PM" }, booked:[], toast:null, last:null }),
     title(S) { const r = S.view === "place" && PLACES.find(x => x.id === S.id); return r ? `${r.name} · Restaurant booking` : S.view === "mine" ? "Reservations · Restaurant booking" : "Restaurants · Restaurant booking"; },
     path(S) { return S.view === "place" ? "/r/" + S.id : S.view === "mine" ? "/reservations" : "/"; },
     render(S) {
       let m;
-      if (S.view === "list") m = head("Restaurants near you", "San Francisco · this week") + tbl([["Name"],["Food"],["Area","m"]],
-        PLACES.map(r => [el("link", r.name, "open:" + r.id, "c-link", `data-href="/r/${r.id}"`), r.food, r.area]));
+      if (S.view === "list") m = head("Restaurants near you", "San Francisco, this week") + `<div class="t-list">` +
+        PLACES.map(r => `<div class="t-item">${dish(r)}${el("link", r.name, "open:" + r.id, "c-link", `data-href="/r/${r.id}"`)}<span class="m">${r.food} · ${r.area}</span></div>`).join("") + `</div>`;
       else if (S.view === "mine") m = head("Reservations", "") + (S.booked.length ? tbl([["Where"],["When"],["Party","r"]], S.booked.map(b => [b[0], b[1], b[2]])) : `<div class="c-hint">No upcoming reservations.</div>`);
       else {
         const r = PLACES.find(x => x.id === S.id), chips = (xs, key, pre) => `<div class="c-stages">${xs.map(d => el("button", d, pre + d, "c-btn alt" + (S.f[key] === d ? " sel" : ""), `aria-pressed="${S.f[key] === d}"`)).join("")}</div>`;
-        m = `<div class="a-crumb">${el("link", "← Restaurants", "nav:list", "c-link u")}</div>` + head(r.name, `${r.food} · ${r.area}`) +
-          `<div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}${S.err ? `<div class="c-err">Pick a party size and a day.</div>` : ""}
+        m = `<div class="t-place"><div class="t-info">${dish(r)}<h1 class="t-h">${esc(r.name)}</h1><p>${r.food}</p><p>${r.area}, San Francisco</p></div>
+          <div class="c-card">${S.toast ? `<div class="c-toast">${esc(S.toast)}</div>` : ""}${S.err ? `<div class="c-err">Pick a party size and a day.</div>` : ""}<h5>Make a reservation</h5>
           <div class="c-field"><span class="l">Party size</span>${chips(["1","2","3","4","5","6"], "size", "size:")}</div>
           <div class="c-field"><span class="l">Day</span>${chips(NIGHTS, "day", "day:")}</div>
           <div class="c-field"><label for="f-seat">Time</label><select id="f-seat" data-kind="select" data-key="time" data-label="Time">${SEATS.map(t => `<option${t === S.f.time ? " selected" : ""}>${t}</option>`).join("")}</select></div>
-          ${el("button", "Reserve", "reserve", "c-btn", RISK)}</div>`;
+          ${el("button", "Reserve", "reserve", "c-btn", RISK)}</div></div>`;
       }
-      return shell(this, [["Restaurants","list",null,"bag"],["Reservations","mine",S.booked.length || null,"cal"]], S.view === "place" ? "list" : S.view, m);
+      const nav = (l, k, on) => `<button class="${on ? "on" : ""}" data-kind="link" data-label="${l}" data-act="nav:${k}">${l}${k === "mine" && S.booked.length ? ` (${S.booked.length})` : ""}</button>`;
+      return `<div class="t-top"><span class="t-logo">${ICO.plate}Book a table</span>${nav("Restaurants", "list", S.view !== "mine")}${nav("Reservations", "mine", S.view === "mine")}<span class="t-me">${av("Ben Doan", "sm")}</span></div><main class="t-main">${m}</main>`;
     },
     act(S, a) {
       S.toast = null; S.err = false;
@@ -523,7 +535,7 @@ const SITES = {
     },
     set(S, key, v) { S.f[key] = v; S.err = false; } },
 
-  parcel: { name:"Online store", ws:"Online store", domain:"shop.example.com", ico:"receipt", fav:"#1d4ed8",
+  parcel: { name:"Online store", ws:"Online store", domain:"shop.example.com", ico:"receipt",
     start:() => ({ view:"deals", toast:null, last:null }),
     title(S) { return { deals:"Deals · Online store", audio:"Audio · Online store", aria:"Wireless headphones · Online store" }[S.view]; },
     path(S) { return S.view === "aria" ? "/p/aria" : "/" + S.view; },
@@ -575,9 +587,10 @@ flows.push(
     steps:[ { type:"click", kind:"link", label:"Electronics" }, { type:"click", kind:"link", label:"Headphones", href:"/p/aria" }, { type:"read", field:"Headphones" } ],
     runs:[{ when:"Nov 27, 9:00 AM", text:"Headphones were $229", how:"replay" }] });
 flows.forEach(f => f.versions = [{ v:f.ver, when:f.runs[f.runs.length - 1].when, note:"Recorded", steps:clone(f.steps) }]);
-// what the healer works out about renamed or moved controls.
-// shortcut: scripted so the page needs no API key; the real feature makes one model call per broken step
-const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"], 
+// the AI's fixes for renamed or moved controls: real answers from gemini-3.5-flash-lite, recorded by
+// autopilot/page_fixes.py (every question and reply is in ai-fixes.json) because a public page can't hold an API key.
+// shortcut: only these saved steps have answers; call the model here once there is a server to hold the key
+const MEANS = { "Advance to Onsite":["Move stage","Onsite"], "Note":["Comment"],
   "Buy again":["Reorder"], "Book table":["Reserve"], "Electronics":["Audio"] };
 const SCHED = { off:"Off", hour:"Every hour", weekday:"Weekdays at 9 AM", mon:"Mondays at 9 AM", fri:"Fridays at 5 PM" };
 const PROJECTS = [["Work","#b0c3e6","#0f3f9c"],["Personal","#a9cbbd","#005f41"]];
@@ -682,7 +695,7 @@ SITES.workflows = { name:"Workflows", domain:"polar://workflows", internal:true,
           <div class="stt ${r.how === "fail" ? "bad" : on ? "act" : ""}">${r.how === "fail" ? "Needs attention" : on ? "Active" : "Manual"}</div><div><button class="b sm" data-act="run:${i}" aria-label="Run ${esc(f.name)}">Run</button></div></div>`; }).join("") + `</div></div>`;
   },
   act(S, a) { if (a === "record") startRecording(); else { selectFlow(+a.split(":")[1]); if (a.startsWith("run:")) run(); } }, set() {} };
-SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#191919", internal:true, start:() => ({}), title:() => "Memory", path:() => "",
+SITES.memory = { name:"Memory", domain:"polar://memory", internal:true, start:() => ({}), title:() => "Memory", path:() => "",
   render() {
     const sites = Object.keys(SITES).filter(k => !SITES[k].internal), n = Object.keys(mem.renames).length + Object.keys(mem.records).length;
     const item = (id, t, sub) => `<li><div><div class="mt">${t}</div><div class="ms">${sub}</div></div><button class="b sm" data-act="forget:${esc(id)}">Forget</button></li>`;
@@ -697,7 +710,7 @@ SITES.memory = { name:"Memory", domain:"polar://memory", fav:"#191919", internal
       (harness.log.some(l => l.text.startsWith("Forgot")) ? `<div class="psec">Forgotten</div><ul class="mlist">${harness.log.filter(l => l.text.startsWith("Forgot")).map(l => `<li><div><div class="mt">${esc(l.text)}</div><div class="ms">${esc(l.when)}</div></div></li>`).join("")}</ul>` : "") + `</div>`;
   },
   act(S, a) { if (a.startsWith("tab:")) return openInternal(a.slice(4)); if (a.startsWith("forget:")) { forget(a.slice(7)); save(); renderNav(); } }, set() {} };
-SITES.improve = { name:"Improve", domain:"polar://improve", fav:"#191919", internal:true, start:() => ({ reviewed:null }), title:() => "Improve", path:() => "",
+SITES.improve = { name:"Improve", domain:"polar://improve", internal:true, start:() => ({ reviewed:null }), title:() => "Improve", path:() => "",
   render(S) {
     const ai = traces.reduce((a, t) => a + t.ai, 0), stuck = traces.filter(t => !t.ok).length, m = traces.reduce((a, t) => a + t.mem, 0);
     return `<div class="p-wrap">${custom("improve", "Changes suggested after reviewing your runs. Each is checked against your saved workflows and past runs first.")}

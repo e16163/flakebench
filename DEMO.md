@@ -21,7 +21,7 @@ Before you start, open Settings (the gear at the bottom left) › "Forget everyt
 ## How it works
 
 - **Replay first.** Saved steps run directly, with no model call.
-- **Heal only the broken step.** A step that no longer fits the page gets one AI call with the goal and the surrounding steps. On the public demo the AI call is scripted, so it needs no API key.
+- **Heal only the broken step.** A step that no longer fits the page gets one AI call with the goal and the surrounding steps. A public page can't hold an API key, so the demo replays answers recorded from Gemini. The questions and raw replies are in [docs/ai-fixes.json](docs/ai-fixes.json).
 - **Memory.** Every fix is stored by site and label, along with which workflow learned it and which ones used it. A fix is dropped when the label it relied on is missing, when it leads somewhere that doesn't finish, or when the result check fails.
 - **Self-review.** Autopilot reads its past runs, proposes a rule change, tests it against the saved workflows, and applies it as a versioned rule that turns itself off if it fails.
 - **Tests.** `tests/test_pages_memory.py` drives the published page in a real browser. It checks reuse across workflows, reloads, forgetting, stale and half-matching fixes, fixes that give a wrong result, newer facts replacing older ones, wrong saved addresses, and that every workflow finishes.

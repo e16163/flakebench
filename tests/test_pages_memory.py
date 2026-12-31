@@ -1,4 +1,5 @@
 """Autopilot memory on the published page (docs/index.html): what it learns, reuses, keeps and forgets."""
+import json
 import os
 
 import pytest
@@ -228,3 +229,11 @@ def test_failed_run_teaches_nothing(pg):
         SITES.tablefor.act = function (S, x) { return a.call(this, S, x.startsWith('size:') ? 'size:3' : x); }; }""")
     assert run(pg, DINNER)[-1] == "fail"
     assert [k for k in mem(pg)["renames"] if k.startswith("tablefor|")] == []
+
+
+def test_fixes_on_the_page_are_the_recorded_model_answers(pg):
+    with open(os.path.join(os.path.dirname(PAGE[len("file://"):]), "ai-fixes.json")) as f:
+        rec = json.load(f)
+    assert all(w["ok"] for w in rec["workflows"].values())
+    assert pg.evaluate("() => MEANS") == {k: v["seq"] for k, v in rec["fixes"].items() if "seq" in v}
+    assert [k for k, v in rec["fixes"].items() if v.get("buttons")] == ["Guests"]

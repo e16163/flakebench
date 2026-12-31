@@ -22,7 +22,7 @@ Two more features come from ideas in Polar's [Frontier Problems](https://polarbr
 - **Memory.** Each fix is remembered by site, so other workflows on that site reuse it without calling the model. A fix that stops matching the page, or that leads to a wrong result, is forgotten. Memory survives a reload, and Customize › Memory shows every fact in plain words, with a Forget button on each.
 - **Self-tuning rules.** Customize › Improve reads past runs, proposes a change to its own rules, tests it on the saved workflows, and applies it as a versioned rule that turns itself off if a run that used it gets stuck.
 
-[DEMO.md](DEMO.md) is a 2-minute walkthrough. `pytest tests/test_pages_memory.py` drives the live page in a real browser to check the memory behavior. The AI step is scripted on the public page, so it needs no API key. The bench below runs the same idea against real models.
+[DEMO.md](DEMO.md) is a 2-minute walkthrough. `pytest tests/test_pages_memory.py` drives the live page in a real browser to check the memory behavior. The AI fixes on the public page are real Gemini answers, recorded by `python -m autopilot.page_fixes` and replayed because a public page can't hold an API key. Every question and raw reply is in [docs/ai-fixes.json](docs/ai-fixes.json). The bench below runs the same idea against real models.
 
 ## The problem
 

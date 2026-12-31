@@ -1,0 +1,805 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "recorded": "2026-12-30",
+ "fixes": {
+  "Advance to Onsite": {
+   "seq": [
+    "Move stage",
+    "Onsite"
+   ]
+  },
+  "Note": {
+   "seq": [
+    "Comment"
+   ]
+  },
+  "Buy again": {
+   "seq": [
+    "Reorder"
+   ]
+  },
+  "Guests": {
+   "buttons": true
+  },
+  "Book table": {
+   "seq": [
+    "Reserve"
+   ]
+  },
+  "Electronics": {
+   "seq": [
+    "Audio"
+   ]
+  }
+ },
+ "workflows": {
+  "Update lead stages": {
+   "ok": true,
+   "result": "Done for all 3 rows."
+  },
+  "Move Dana Cole to onsite": {
+   "ok": true,
+   "result": "Dana Cole is in Onsite, and your note is posted."
+  },
+  "Reorder my groceries": {
+   "ok": true,
+   "result": "Ordered your usual 9 items for $62.40. They arrive Saturday 9–11 AM."
+  },
+  "Book dinner for two": {
+   "ok": true,
+   "result": "Booked a table for 2 at Flour + Water, Friday at 7:30 PM."
+  },
+  "Book Sunday brunch for four": {
+   "ok": true,
+   "result": "Booked a table for 4 at Zazie, Sunday at 11:00 AM."
+  },
+  "Watch a price drop": {
+   "ok": true,
+   "result": "The headphones are $179 now, down from $229."
+  }
+ },
+ "calls": [
+  {
+   "workflow": "Move Dana Cole to onsite",
+   "saved_step": {
+    "type": "click",
+    "kind": "button",
+    "label": "Advance to Onsite"
+   },
+   "page": {
+    "title": "Dana Cole · Hiring tracker",
+    "text": "Polar\nCandidates\n6\nJobs\n4\nBD\nBen Doan\n← All candidates\nDC\nDana Cole\nFounding Engineer · Austin, TX\nMove stage\nApplied\nScreen\nOnsite\nOffer\nComments\nUP\nUma Patel · Nov 18\nPhone screen went well. Strong on APIs.\nComment\nPost\nDetails\nStage\nScreen\nApplied\nNov 12\nSource\nReferral\nRecruiter\nUma Patel\nInterviews\nPhone screen · Uma Patel\nNov 18",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Jobs",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "← All candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Move stage",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "input",
+      "label": "Comment",
+      "group": "Comment",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Post",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Move stage",
+    "Onsite"
+   ],
+   "reply": "{\"label\": \"Move stage\", \"done\": false}"
+  },
+  {
+   "workflow": "Move Dana Cole to onsite",
+   "saved_step": {
+    "type": "click",
+    "kind": "button",
+    "label": "Advance to Onsite"
+   },
+   "page": {
+    "title": "Dana Cole · Hiring tracker",
+    "text": "Polar\nCandidates\n6\nJobs\n4\nBD\nBen Doan\n← All candidates\nDC\nDana Cole\nFounding Engineer · Austin, TX\nMove stage\nScreen\nOnsite\nOffer\nReject\nApplied\nScreen\nOnsite\nOffer\nComments\nUP\nUma Patel · Nov 18\nPhone screen went well. Strong on APIs.\nComment\nPost\nDetails\nStage\nScreen\nApplied\nNov 12\nSource\nReferral\nRecruiter\nUma Patel\nInterviews\nPhone screen · Uma Patel\nNov 18",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Jobs",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "← All candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Move stage",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Screen",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Onsite",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Offer",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Reject",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "input",
+      "label": "Comment",
+      "group": "Comment",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Post",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Move stage",
+    "Onsite"
+   ],
+   "reply": "{\"label\": \"Onsite\", \"done\": true}"
+  },
+  {
+   "workflow": "Move Dana Cole to onsite",
+   "saved_step": {
+    "type": "fill",
+    "field": "Note",
+    "value": "Strong system design. Onsite next week."
+   },
+   "page": {
+    "title": "Dana Cole · Hiring tracker",
+    "text": "Polar\nCandidates\n6\nJobs\n4\nBD\nBen Doan\n← All candidates\nDC\nDana Cole\nFounding Engineer · Austin, TX\nMove stage\nApplied\nScreen\nOnsite\nOffer\nMoved to Onsite\nComments\nUP\nUma Patel · Nov 18\nPhone screen went well. Strong on APIs.\nComment\nPost\nDetails\nStage\nOnsite\nApplied\nNov 12\nSource\nReferral\nRecruiter\nUma Patel\nInterviews\nPhone screen · Uma Patel\nNov 18",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Jobs",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "← All candidates",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Move stage",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "input",
+      "label": "Comment",
+      "group": "Comment",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Post",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Comment"
+   ],
+   "reply": "```json\n{\"label\": \"Comment\", \"done\": false}\n```"
+  },
+  {
+   "workflow": "Reorder my groceries",
+   "saved_step": {
+    "type": "click",
+    "kind": "button",
+    "label": "Buy again"
+   },
+   "page": {
+    "title": "Orders · Grocery delivery",
+    "text": "Your account\nCart\nOrders\nBD\nBen Doan\nOrders\n2 past orders\nDelivered\tOrder\tTotal\t\nNov 22\tWeekly basics · 9 items\t$62.40\tReorder\nNov 15\tMovie night · 6 items\t$38.10\tDelivered",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Cart",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Orders",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Reorder",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Reorder"
+   ],
+   "reply": "{\"label\": \"Reorder\", \"done\": true}"
+  },
+  {
+   "workflow": "Book dinner for two",
+   "saved_step": {
+    "type": "select",
+    "field": "Guests",
+    "value": "2"
+   },
+   "page": {
+    "title": "Flour + Water · Restaurant booking",
+    "text": "Book a table\nRestaurants\nReservations\nBD\nFlour + Water\n\nItalian\n\nMission, San Francisco\n\nMake a reservation\nParty size\n1\n2\n3\n4\n5\n6\nDay\nThu\nFri\nSat\nSun\nTime\n11:00 AM\n11:30 AM\n12:00 PM\n5:30 PM\n6:00 PM\n6:30 PM\n7:00 PM\n7:30 PM\n8:00 PM\n8:30 PM\nReserve",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Restaurants",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Reservations",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "1",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "2",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "3",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "4",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "5",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "6",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Thu",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Fri",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sat",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sun",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "select",
+      "label": "Time",
+      "group": "Time",
+      "options": [
+       "11:00 AM",
+       "11:30 AM",
+       "12:00 PM",
+       "5:30 PM",
+       "6:00 PM",
+       "6:30 PM",
+       "7:00 PM",
+       "7:30 PM",
+       "8:00 PM",
+       "8:30 PM"
+      ]
+     },
+     {
+      "kind": "button",
+      "label": "Reserve",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "2"
+   ],
+   "reply": "{\"label\": \"2\", \"done\": true}"
+  },
+  {
+   "workflow": "Book dinner for two",
+   "saved_step": {
+    "type": "click",
+    "kind": "button",
+    "label": "Book table"
+   },
+   "page": {
+    "title": "Flour + Water · Restaurant booking",
+    "text": "Book a table\nRestaurants\nReservations\nBD\nFlour + Water\n\nItalian\n\nMission, San Francisco\n\nMake a reservation\nParty size\n1\n2\n3\n4\n5\n6\nDay\nThu\nFri\nSat\nSun\nTime\n11:00 AM\n11:30 AM\n12:00 PM\n5:30 PM\n6:00 PM\n6:30 PM\n7:00 PM\n7:30 PM\n8:00 PM\n8:30 PM\nReserve",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Restaurants",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Reservations",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "1",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "2",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "3",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "4",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "5",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "6",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Thu",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Fri",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sat",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sun",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "select",
+      "label": "Time",
+      "group": "Time",
+      "options": [
+       "11:00 AM",
+       "11:30 AM",
+       "12:00 PM",
+       "5:30 PM",
+       "6:00 PM",
+       "6:30 PM",
+       "7:00 PM",
+       "7:30 PM",
+       "8:00 PM",
+       "8:30 PM"
+      ]
+     },
+     {
+      "kind": "button",
+      "label": "Reserve",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Reserve"
+   ],
+   "reply": "{\"label\": \"Reserve\", \"done\": true}"
+  },
+  {
+   "workflow": "Book Sunday brunch for four",
+   "saved_step": {
+    "type": "select",
+    "field": "Guests",
+    "value": "4"
+   },
+   "page": {
+    "title": "Zazie · Restaurant booking",
+    "text": "Book a table\nRestaurants\nReservations\nBD\nZazie\n\nBrunch\n\nCole Valley, San Francisco\n\nMake a reservation\nParty size\n1\n2\n3\n4\n5\n6\nDay\nThu\nFri\nSat\nSun\nTime\n11:00 AM\n11:30 AM\n12:00 PM\n5:30 PM\n6:00 PM\n6:30 PM\n7:00 PM\n7:30 PM\n8:00 PM\n8:30 PM\nReserve",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Restaurants",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Reservations",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "1",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "2",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "3",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "4",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "5",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "6",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Thu",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Fri",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sat",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sun",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "select",
+      "label": "Time",
+      "group": "Time",
+      "options": [
+       "11:00 AM",
+       "11:30 AM",
+       "12:00 PM",
+       "5:30 PM",
+       "6:00 PM",
+       "6:30 PM",
+       "7:00 PM",
+       "7:30 PM",
+       "8:00 PM",
+       "8:30 PM"
+      ]
+     },
+     {
+      "kind": "button",
+      "label": "Reserve",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "4"
+   ],
+   "reply": "{\"label\": \"4\", \"done\": true}"
+  },
+  {
+   "workflow": "Book Sunday brunch for four",
+   "saved_step": {
+    "type": "click",
+    "kind": "button",
+    "label": "Book table"
+   },
+   "page": {
+    "title": "Zazie · Restaurant booking",
+    "text": "Book a table\nRestaurants\nReservations\nBD\nZazie\n\nBrunch\n\nCole Valley, San Francisco\n\nMake a reservation\nParty size\n1\n2\n3\n4\n5\n6\nDay\nThu\nFri\nSat\nSun\nTime\n11:00 AM\n11:30 AM\n12:00 PM\n5:30 PM\n6:00 PM\n6:30 PM\n7:00 PM\n7:30 PM\n8:00 PM\n8:30 PM\nReserve",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Restaurants",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Reservations",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "1",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "2",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "3",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "4",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "5",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "6",
+      "group": "Party size",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Thu",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Fri",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sat",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "button",
+      "label": "Sun",
+      "group": "Day",
+      "options": null
+     },
+     {
+      "kind": "select",
+      "label": "Time",
+      "group": "Time",
+      "options": [
+       "11:00 AM",
+       "11:30 AM",
+       "12:00 PM",
+       "5:30 PM",
+       "6:00 PM",
+       "6:30 PM",
+       "7:00 PM",
+       "7:30 PM",
+       "8:00 PM",
+       "8:30 PM"
+      ]
+     },
+     {
+      "kind": "button",
+      "label": "Reserve",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Reserve"
+   ],
+   "reply": "{\"label\": \"Reserve\", \"done\": true}"
+  },
+  {
+   "workflow": "Watch a price drop",
+   "saved_step": {
+    "type": "click",
+    "kind": "link",
+    "label": "Electronics"
+   },
+   "page": {
+    "title": "Deals · Online store",
+    "text": "Online store\nDeals\nAudio\nBD\nBen Doan\nDeals this week\nItem\tPrice\nRobot vacuum S2\t$249\nCast iron skillet, 12 in\t$34\nDesk lamp\t$29",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Deals",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Audio",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Audio"
+   ],
+   "reply": "{\"label\": \"Audio\", \"done\": false}"
+  },
+  {
+   "workflow": "Watch a price drop",
+   "saved_step": {
+    "type": "click",
+    "kind": "link",
+    "label": "Electronics"
+   },
+   "page": {
+    "title": "Audio · Online store",
+    "text": "Online store\nDeals\nAudio\nBD\nBen Doan\nAudio\n3 products\nProduct\tPrice\nWireless headphones\t$179\nPod mini speaker\t$59\nStudio earbuds\t$99",
+    "controls": [
+     {
+      "kind": "link",
+      "label": "Deals",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Audio",
+      "group": null,
+      "options": null
+     },
+     {
+      "kind": "link",
+      "label": "Wireless headphones",
+      "group": null,
+      "options": null
+     }
+    ]
+   },
+   "already_used": [
+    "Audio"
+   ],
+   "reply": "{\"label\": null, \"done\": false}"
+  }
+ ]
+}

@@ -74,6 +74,25 @@ def test_parameters_change_the_input(site):
     assert note == "budget frozen until Q3"
 
 
+def test_a_step_that_fails_once_is_retried(site):
+    wf = _record(site, "t07_lose_tomas")
+    env, base, db, d = site
+    http("POST", base + "/reset", {"seed": 1, "chaos": "off", "version": 1})
+    env.new_session(str(d / "retry"))
+    ap, failed = Autopilot(env), []
+    act = ap._act
+
+    def flaky(action):
+        if action["action"] == "select" and not failed:
+            failed.append(action)
+            return None, "stale element: gone", []
+        return act(action)
+    ap._act = flaky
+    res = ap.run(wf)
+    assert failed and res["verified"] and check(wf["id"], db)[0], res
+    assert any("retried after: stale element" in f for s in res["steps"] for f in s["fixes"])
+
+
 def test_changed_site_without_ai_stops_safely(site):
     wf = _record(site, "t01_qualify_priya")
     res = _replay(site, wf, 2, healer=None)

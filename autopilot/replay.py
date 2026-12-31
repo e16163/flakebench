@@ -383,8 +383,9 @@ class Autopilot:
                 obs = self._obs()
                 el2, how2, _ = resolve(step["target"], obs["elements"], step.get("option"))
                 if el2:
+                    first = err
                     res, err, fixes = self._act(self._action_for(step, el2, params))
-                    rec["fixes"] += fixes + (["retried after: " + err.split(":")[0]] if not err else [])
+                    rec["fixes"] += fixes + (["retried after: " + first.split(":")[0]] if not err else [])
             if err:
                 rec["status"], out["status"], out["reason"] = "failed", "failed", f"step {i + 1}: {err}"
                 break
